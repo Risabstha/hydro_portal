@@ -1,0 +1,41 @@
+2026-03-11 10:39:32,610 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2026-03-11 10:39:32,707 - discharge_prediction.management.commands.download_era5_data - ERROR - Fatal error in ERA5 download pipeline: Missing/incomplete configuration file: /root/.cdsapirc
+2026-03-11 11:21:57,045 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2026-03-11 11:21:57,411 - discharge_prediction.management.commands.download_era5_data - ERROR - Fatal error in ERA5 download pipeline: End date 2026-03-10 exceeds maximum allowed date 2026-03-04 (ERA5 delay)
+2026-03-11 11:26:39,858 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2026-03-11 11:26:40,244 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 2 stations from 2026-02-18 to 2026-03-04
+2026-03-11 11:26:40,244 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2026-03-11 11:26:40,244 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Pilot 1 (27.4051, 86.24097)
+2026-03-11 11:26:40,247 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Pilot 1 from 2026-02-19 to 2026-02-19
+2026-03-11 11:26:40,276 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2026-02-19 to 2026-02-19 to: /tmp/tmpbf55t4ze.nc
+2026-03-11 11:26:40,585 - ecmwf.datastores.legacy_client - INFO - [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-11 11:26:40,586 - ecmwf.datastores.legacy_client - INFO - Request ID is 3161aa42-3be0-4708-80a7-7d933c1b30bb
+2026-03-11 11:26:40,643 - ecmwf.datastores.legacy_client - INFO - status has been updated to accepted
+2026-03-11 12:13:05,924 - ecmwf.datastores.legacy_client - INFO - status has been updated to successful
+2026-03-11 12:13:06,284 - multiurl.base - INFO - Downloading https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-cache-1/2026-03-11/d55abf6e561bcabcac157b3a0bcbac4.zip
+2026-03-11 12:13:06,794 - discharge_prediction.era5_utils - INFO - Downloaded surface file size: 146747 bytes
+2026-03-11 12:13:06,806 - discharge_prediction.era5_utils - INFO - Downloading pressure data for 2026-02-19 to 2026-02-19 to: /tmp/tmpbaepp9a6.nc
+2026-03-11 12:13:07,191 - ecmwf.datastores.legacy_client - INFO - Request ID is 2b9463e3-643b-407b-8edd-e767e9f383b3
+2026-03-11 12:13:07,264 - ecmwf.datastores.legacy_client - INFO - status has been updated to accepted
+2026-03-11 16:50:59,741 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2026-03-11 16:51:00,055 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 2 stations from 2026-02-18 to 2026-03-04
+2026-03-11 16:51:00,055 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2026-03-11 16:51:00,056 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Pilot 1 (27.4051, 86.24097)
+2026-03-11 16:51:00,070 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Pilot 1 from 2026-02-19 to 2026-02-19
+2026-03-11 16:51:00,075 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2026-02-19 to 2026-02-19 to: /tmp/tmp91bvcr3l.nc
+2026-03-11 16:51:00,432 - ecmwf.datastores.legacy_client - INFO - [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-11 16:51:00,433 - ecmwf.datastores.legacy_client - INFO - Request ID is 2f75a484-9b58-4c2e-996f-885592a69f2f
+2026-03-11 16:51:00,496 - ecmwf.datastores.legacy_client - INFO - status has been updated to accepted
+2026-03-11 17:31:23,303 - ecmwf.datastores.legacy_client - INFO - status has been updated to successful
+2026-03-11 17:31:23,433 - multiurl.base - INFO - Downloading https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-cache-1/2026-03-11/d55abf6e561bcabcac157b3a0bcbac4.zip
+2026-03-11 17:31:23,917 - discharge_prediction.era5_utils - INFO - Downloaded surface file size: 146747 bytes
+2026-03-11 17:31:23,919 - discharge_prediction.era5_utils - INFO - Downloading pressure data for 2026-02-19 to 2026-02-19 to: /tmp/tmpeilildo6.nc
+2026-03-11 17:31:24,120 - ecmwf.datastores.legacy_client - INFO - Request ID is 660c21ef-c66f-43be-af62-31c7ba36d2f7
+2026-03-11 17:31:24,176 - ecmwf.datastores.legacy_client - INFO - status has been updated to accepted
+2026-03-11 17:41:44,738 - ecmwf.datastores.legacy_client - INFO - status has been updated to running
+2026-03-11 17:43:45,001 - ecmwf.datastores.legacy_client - INFO - status has been updated to failed
+2026-03-11 17:43:45,142 - discharge_prediction.era5_utils - WARNING - Pressure download attempt 1 failed, retrying in 10s...
+2026-03-11 17:43:55,142 - discharge_prediction.era5_utils - INFO - Downloading pressure data for 2026-02-19 to 2026-02-19 to: /tmp/tmpeilildo6.nc
+2026-03-11 17:43:55,347 - ecmwf.datastores.legacy_client - INFO - Request ID is d394d7c2-b14c-48b9-952b-4be60643f554
+2026-03-11 17:43:55,432 - ecmwf.datastores.legacy_client - INFO - status has been updated to accepted
+2026-03-11 17:46:47,331 - ecmwf.datastores.legacy_client - INFO - status has been updated to running

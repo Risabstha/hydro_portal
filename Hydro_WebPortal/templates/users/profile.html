@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}My Profile | Hydro WebPortal{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">My Profile</h5>
+                </div>
+                <div class="card-body">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}" role="alert">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="form-group mb-3">
+                            <label for="{{ form.first_name.id_for_label }}">First Name:</label>
+                            {{ form.first_name }}
+                            {% if form.first_name.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.first_name.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            <label for="{{ form.last_name.id_for_label }}">Last Name:</label>
+                            {{ form.last_name }}
+                            {% if form.last_name.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.last_name.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            <label for="email">Email:</label>
+                            <input type="email" class="form-control" value="{{ user.email }}" disabled>
+                            <small class="text-muted">Email cannot be changed. Contact administrator for assistance.</small>
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            <label for="{{ form.organization.id_for_label }}">Organization:</label>
+                            {{ form.organization }}
+                            {% if form.organization.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.organization.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            <label for="{{ form.phone_number.id_for_label }}">Phone Number:</label>
+                            {{ form.phone_number }}
+                            {% if form.phone_number.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.phone_number.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                        <a href="{% url 'password_reset' %}" class="btn btn-secondary">Change Password</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">My Stations</h5>
+                </div>
+                <div class="card-body">
+                    {% if user_stations %}
+                        <div class="list-group">
+                            {% for station in user_stations %}
+                                <a href="{% url 'discharge_prediction:dashboard' %}?station={{ station.station_id }}" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h5 class="mb-1">{{ station.name }}</h5>
+                                        <small>
+                                            {% with access=station.user_accesses.get.access_level %}
+                                                {% if access == 'admin' %}
+                                                    <span class="badge bg-danger">Administrator</span>
+                                                {% elif access == 'editor' %}
+                                                    <span class="badge bg-warning text-dark">Editor</span>
+                                                {% else %}
+                                                    <span class="badge bg-info text-dark">Viewer</span>
+                                                {% endif %}
+                                            {% endwith %}
+                                        </small>
+                                    </div>
+                                    <p class="mb-1">{{ station.river_name }}</p>
+                                    <small>Station ID: {{ station.station_id }}</small>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <p>You don't have access to any stations yet. Please contact the administrator.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

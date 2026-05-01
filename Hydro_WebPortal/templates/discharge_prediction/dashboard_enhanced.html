@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Discharge Prediction Dashboard</title>
+    
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    
+    <!-- SheetJS for Excel export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    
+    <!-- Leaflet for maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="/static/js/dashboard_enhanced.js"></script>
+    <script src="/static/js/logout_confirmation.js" defer></script>
+    <script>
+        // Export functionality is handled by dashboard_enhanced.js
+    </script>
+    <link rel="stylesheet" href="/static/css/dashboard_enhanced.css" />
+    <link rel="stylesheet" href="/static/css/layout_adjustments.css" />
+    <link rel="stylesheet" href="/static/css/date_controls.css" />
+    <link rel="stylesheet" href="/static/css/equal_heights.css" />
+    <link rel="stylesheet" href="/static/css/table_adjustments.css" />
+    <link rel="stylesheet" href="/static/css/enhanced_dashboard_user.css" />
+    <link rel="stylesheet" href="/static/css/logout_confirmation.css" />
+    
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Additional styles for chart dragging and toggle switch -->
+    <style>
+        /* Date and export controls layout */
+        .date-section {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 12px;
+        }
+        
+        .date-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .export-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 5px;
+            margin-left: 5px;
+        }
+        
+        /* Export button styles */
+        .export-controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .export-button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            width: 100%;
+            min-width: 140px;
+        }
+        
+        .export-button:hover {
+            background: #218838;
+        }
+        
+        .export-button.excel-btn {
+            background: #2C5AA0;
+        }
+        
+        .export-button.excel-btn:hover {
+            background: #1e3f70;
+        }
+        
+        .export-button i {
+            font-size: 0.9rem;
+        }
+        
+        .chart-container {
+            cursor: grab;
+            position: relative;
+        }
+        
+        .chart-container.dragging {
+            cursor: grabbing;
+        }
+        
+        .drag-hint {
+            animation: fadeInOut 3s ease-in-out;
+            pointer-events: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            line-height: 1.5;
+        }
+        
+        .zoom-notification {
+            animation: fadeInOut 1.5s ease-in-out;
+            pointer-events: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        /* Toggle switch styles */
+        .toggle-switch-container {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 5px 10px;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-switch-container:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-1px);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            margin: 0 8px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: #4a90e2;
+        }
+        
+        input:focus + .toggle-slider {
+            box-shadow: 0 0 1px #4a90e2;
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .toggle-label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; }
+            20%, 80% { opacity: 1; }
+        }
+        
+        /* Enhance slider appearance */
+        #chartWindowSlider {
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: #ddd;
+            outline: none;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+            margin: 8px 0;
+            width: 100%;
+        }
+        
+        #chartWindowSlider:hover {
+            opacity: 1;
+        }
+        
+        #chartWindowSlider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4a90e2;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        #chartWindowSlider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4a90e2;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .slider-container {
+            width: 90%;
+            margin: 15px auto;
+            text-align: center;
+            background-color: #f9fafc;
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        #sliderWindowLabel {
+            font-size: 0.95em;
+            color: #555;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        /* Monthly Forecast Pagination Styles */
+        .table-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px 0;
+            padding: 8px;
+            gap: 10px;
+        }
+        
+        .pagination-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            min-width: 80px;
+        }
+        
+        .pagination-btn:hover:not(:disabled) {
+            background: #0056b3;
+            transform: translateY(-1px);
+        }
+        
+        .pagination-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .pagination-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+    </style>
+
+</head>
+<body>
+    <div class="header">
+        <h1>DISCHARGE PREDICTION</h1>
+        <div class="subtitle">
+            <div class="header-controls-wrapper">
+                <div class="header-controls">
+                    <span class="auto-refresh-indicator" id="refreshIndicator">Auto-refresh: Active</span>
+                </div>
+                {% if user.is_authenticated %}
+                <div class="user-info">
+                    <div class="dropdown">
+                        <button class="user-logout-btn" type="button" id="userDropdown">
+                            <div class="user-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="d-none d-md-inline user-name">{{ user.get_full_name|default:user.email }}</span>
+                        </button>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Top Stations Panel -->
+    <div class="top-panel-wrapper">
+        <div class="top-panel">
+            <div class="panel-section stations-section">
+                <div class="section-title">Stations</div>
+                <div class="station-list" id="stationList">
+                    <div class="loading">Loading stations...</div>
+                </div>
+            </div>
+            
+            <div class="panel-section details-section">
+                <div class="section-title">Station Details</div>
+                <div id="stationDetails">
+                    <div class="loading">Select a station to view details</div>
+                </div>
+            </div>
+            
+            <div class="panel-section location-section">
+                <div class="section-title">Location</div>
+                <div class="map-container">
+                    <div id="map" style="height: 100%; width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="charts-column">
+            <div class="chart-section">
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title" id="stationTitle">Station Discharge Predictions</div>
+                        <div class="chart-subtitle">Real-time predictions updated every 5 minutes</div>
+                    </div>
+                </div>
+                
+                <!-- Chart Controls -->
+                <div class="chart-controls" style="text-align: right; margin-bottom: 20px;">
+
+                    <div class="chart-options">
+                        <div class="toggle-switch-container">
+                            <span class="toggle-label">All Data</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="viewModeToggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label">Zoom In-Out</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Discharge Chart Container (Graph 1) -->
+                <div class="chart-container">
+                    <h4>Predicted Discharge (m³/s)</h4>
+                    <canvas id="dischargeChart"></canvas>
+                </div>
+                
+                <!-- Energy Chart Container (Graph 2) -->
+                <div class="chart-container">
+                    <h4>Predicted Energy (MWh)</h4>
+                    <canvas id="energyChart"></canvas>
+                </div>
+                
+                <!-- Chart Window Slider (only one instance) -->
+                <div class="slider-container" style="width: 90%; margin: 10px auto; text-align: center;">
+                    <input type="range" id="chartWindowSlider" min="0" max="100" value="100" style="width: 90%;">
+                    <div style="margin-top: 5px; font-size: 0.95em; color: #555;">
+                        <span id="sliderWindowLabel">Showing latest predictions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Station Prediction Table -->
+        <div class="prediction-column">
+            <div class="glass-panel">
+                <div class="observations-section" id="observationsSection">
+                    <h3 class="observations-header">STATION PREDICTION</h3>
+                    
+                    <div class="date-period-controls">
+                        <div class="date-section">
+                            <div class="date-row">
+                                <div class="date-group">
+                                    <label for="startDate">Start Date:</label>
+                                    <input type="date" id="startDate" value="">
+                                </div>
+                                <div class="date-group">
+                                    <label for="endDate">End Date:</label>
+                                    <input type="date" id="endDate" value="">
+                                </div>
+                                <button class="view-button" onclick="refreshObservations()">View Data</button>
+                            </div>
+                                            <div class="export-row">
+                                <div class="export-controls">
+                                    <button class="export-button" id="exportDataBtn"><i class="fas fa-download"></i> Export CSV</button>
+                                </div>
+                                {% comment %} <div class="export-controls">
+                                    <button class="export-button excel-btn" id="exportExcelBtn" onclick="performExcelExport()"><i class="fas fa-file-excel"></i> Export Excel</button>
+                                </div> {% endcomment %}
+                            </div>
+                        </div>
+                        <!-- Hidden fallback form for direct download -->
+                        <form id="directExportForm" style="display:none;" method="get" action="/discharge-prediction/api/export-data/">
+                            <input type="hidden" name="format" value="excel">
+                            <input type="hidden" id="formStartDate" name="start_date">
+                            <input type="hidden" id="formEndDate" name="end_date">
+                        </form>
+                    </div>
+                    
+                    <div class="water-level-section">
+                        <div class="water-level-header">
+                            Discharge Forecast
+                        </div>
+                        <div class="water-level-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Discharge (m³/s)</th>
+                                        <th>Energy (MWh)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="observationsTableBody">
+                                    <tr>
+                                        <td colspan="3" class="loading">Loading predictions data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Monthly Energy Forecast Section -->
+                    <div class="water-level-section monthly-forecast-section">
+                        <div class="water-level-header">
+                            Monthly Energy Forecast
+                        </div>
+                        <div class="water-level-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Avg Discharge (m³/s)</th>
+                                        <th>Monthly Energy (MWh)</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="monthlyForecastTableBody">
+                                    <tr>
+                                        <td colspan="4" class="loading">Loading monthly forecast data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="dashboard-footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Antarikchya Hydropower Portal</h3>
+                    <p>Advanced watershed delineation portal for accurate hydrological analysis in Nepal.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/delineation/">Delineation Tool</a></li>
+                        <li><a href="/discharge-prediction/">Discharge Prediction</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>For technical support and inquiries about watershed delineation services. Mail us: info@antarikchya.org.np</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Antarikchya Hydropower Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS for dropdown -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Link to footer CSS -->
+    <link rel="stylesheet" href="/static/css/dashboard_footer.css" />
+    
+    <!-- Ensure export function is available -->
+    <script>
+        // Export function disabled - using dashboard_enhanced.js version instead
+        function performExport(format = 'csv') {
+            // This function is disabled to prevent duplicate downloads
+            console.log('HTML template export function called but disabled');
+            return;
+            // console.log(`Export function called with format: ${format}`);
+            
+            // Check if data is already loaded in the table, regardless of station selection
+            const tableRows = document.querySelectorAll('#observationsTableBody tr');
+            let tableHasData = false;
+            
+            // Check if table has actual data (not just loading or no data messages)
+            tableRows.forEach(row => {
+                if (row.cells && row.cells.length === 3 && !row.querySelector('.loading')) {
+                    tableHasData = true;
+                }
+            });
+            
+            // If we don't have currentStation, but table has data, proceed with export
+            if (!window.currentStation && !tableHasData) {
+                // Try to get first station from list and select it
+                const stations = document.querySelectorAll('.station-item');
+                if (stations && stations.length > 0) {
+                    // Simulate click on first station
+                    stations[0].click();
+                    setTimeout(() => performExport(format), 1000); // Try export again after station is loaded
+                    return;
+                } else {
+                    alert('Please select a station first');
+                    return;
+                }
+            }
+            
+            // Use the current date range from the inputs
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            // Set default dates if not provided
+            if (!startDate || !endDate) {
+                const today = new Date();
+                const oneMonthAgo = new Date();
+                oneMonthAgo.setMonth(today.getMonth() - 1);
+                
+                document.getElementById('startDate').value = oneMonthAgo.toISOString().split('T')[0];
+                document.getElementById('endDate').value = today.toISOString().split('T')[0];
+                
+                // Try to refresh observations to ensure we have data
+                if (window.refreshObservations && typeof window.refreshObservations === 'function') {
+                    console.log('Refreshing observations with default dates');
+                    try {
+                        window.refreshObservations();
+                        // Give it a moment to load data before continuing
+                        setTimeout(() => performExport(format), 1000);
+                        return;
+                    } catch (e) {
+                        console.error('Error refreshing observations:', e);
+                    }
+                }
+            }
+            
+            // Show loading indicator
+            const exportBtn = document.getElementById('exportDataBtn');
+            const originalText = exportBtn.innerHTML;
+            exportBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Exporting...';
+            exportBtn.disabled = true;
+            
+            // Function to export data from the table directly
+            function exportTableData() {
+                const tableRows = document.querySelectorAll('#observationsTableBody tr');
+                let tableData = [];
+                
+                // Extract data from the table
+                tableRows.forEach(row => {
+                    if (row.cells && row.cells.length === 3 && !row.querySelector('.loading')) {
+                        tableData.push({
+                            date: row.cells[0].textContent,
+                            discharge: parseFloat(row.cells[1].textContent) || 0,
+                            energy: parseFloat(row.cells[2].textContent) || 0
+                        });
+                    }
+                });
+                
+                if (tableData.length === 0) {
+                    throw new Error('No data available in table');
+                }
+                
+                return tableData;
+            }
+            
+            try {
+                let predictions = [];
+                
+                // If we have table data, use it directly
+                if (tableHasData) {
+                    predictions = exportTableData();
+                    processExport(predictions, format);
+                } 
+                // Otherwise fetch from API if we have a station
+                else if (window.currentStation) {
+                    const apiUrl = `/discharge-prediction/api/stations/${currentStation.station_id}/telemetry/?predictions_only=true&start_date=${document.getElementById('startDate').value}&end_date=${document.getElementById('endDate').value}`;
+                    
+                    fetch(apiUrl)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (!data.success || !data.telemetry_data || !data.telemetry_data.predictions || data.telemetry_data.predictions.length === 0) {
+                                throw new Error('No data available for selected date range');
+                            }
+                            
+                            // Process data for export
+                            processExport(data.telemetry_data.predictions, format);
+                        })
+                        .catch(error => {
+                            console.error('Error downloading data:', error);
+                            alert('Error: ' + (error.message || 'Failed to download data'));
+                            // Reset button with delay to ensure it works
+                            setTimeout(() => {
+                                const exportBtn = document.getElementById('exportDataBtn');
+                                if (exportBtn) {
+                                    exportBtn.innerHTML = originalText;
+                                    exportBtn.disabled = false;
+                                }
+                            }, 100);
+                        });
+                } else {
+                    throw new Error('Unable to get prediction data');
+                }
+            } catch (error) {
+                console.error('Error preparing data:', error);
+                alert('Error: ' + (error.message || 'Failed to prepare data for export'));
+                // Reset button with delay to ensure it works
+                setTimeout(() => {
+                    const exportBtn = document.getElementById('exportDataBtn');
+                    if (exportBtn) {
+                        exportBtn.innerHTML = originalText;
+                        exportBtn.disabled = false;
+                    }
+                }, 100);
+            }
+            
+            // Function to process and download the export
+            function processExport(predictions, exportFormat) {
+                try {
+                    // Create filename based on available info
+                    let filename = 'discharge_forecast';
+                    if (window.currentStation && window.currentStation.name) {
+                        filename = `${window.currentStation.name}_${filename}`;
+                    }
+                    
+                    // Add date range to filename if available
+                    const startDateVal = document.getElementById('startDate').value;
+                    const endDateVal = document.getElementById('endDate').value;
+                    if (startDateVal && endDateVal) {
+                        filename += `_${startDateVal}_to_${endDateVal}`;
+                    }
+                    
+                    if (exportFormat === 'csv') {
+                        // Create CSV content
+                        let csvContent = 'Date,Discharge (m³/s),Energy (MWh)\n';
+                        
+                        predictions.forEach(item => {
+                            const date = item.date ? new Date(item.date).toLocaleDateString() : item.date;
+                            const discharge = item.discharge || 0;
+                            const energy = item.energy || 0;
+                            
+                            csvContent += `${date},${discharge.toFixed(3)},${energy.toFixed(3)}\n`;
+                        });
+                        
+                        // Create and trigger download
+                        const encodedUri = encodeURI('data:text/csv;charset=utf-8,' + csvContent);
+                        const link = document.createElement('a');
+                        link.setAttribute('href', encodedUri);
+                        link.setAttribute('download', `${filename}.csv`);
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    }
+                } catch (error) {
+                    console.error('Error processing export:', error);
+                    alert('Error creating download: ' + error.message);
+                } finally {
+                    // Always reset button regardless of success or failure
+                    setTimeout(() => {
+                        const exportBtn = document.getElementById('exportDataBtn');
+                        if (exportBtn) {
+                            exportBtn.innerHTML = originalText;
+                            exportBtn.disabled = false;
+                        }
+                    }, 100); // Small delay to ensure download starts
+                }
+            }
+        }
+        
+        // Excel export function
+        function performExcelExport() {
+            // console.log('Excel export function called');
+            
+            // Show loading indicator
+            const exportBtn = document.getElementById('exportExcelBtn');
+            const originalText = exportBtn.innerHTML;
+            exportBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Exporting...';
+            exportBtn.disabled = true;
+            
+            // Reuse the existing data gathering logic by calling performExport with a callback
+            try {
+                // Check if data is already loaded in the table
+                const tableRows = document.querySelectorAll('#observationsTableBody tr');
+                let tableData = [];
+                let hasData = false;
+                
+                // Extract data from the table
+                tableRows.forEach(row => {
+                    if (row.cells && row.cells.length === 3 && !row.querySelector('.loading')) {
+                        hasData = true;
+                        tableData.push({
+                            date: row.cells[0].textContent,
+                            discharge: parseFloat(row.cells[1].textContent) || 0,
+                            energy: parseFloat(row.cells[2].textContent) || 0
+                        });
+                    }
+                });
+                
+                if (!hasData) {
+                    // If no data in table, try to select first station or show alert
+                    if (!window.currentStation) {
+                        const stations = document.querySelectorAll('.station-item');
+                        if (stations && stations.length > 0) {
+                            stations[0].click();
+                            setTimeout(performExcelExport, 1000);
+                            return;
+                        } else {
+                            throw new Error('Please select a station first');
+                        }
+                    }
+                    
+                    // Use current date range
+                    const startDate = document.getElementById('startDate').value;
+                    const endDate = document.getElementById('endDate').value;
+                    
+                    if (!startDate || !endDate) {
+                        const today = new Date();
+                        const oneMonthAgo = new Date();
+                        oneMonthAgo.setMonth(today.getMonth() - 1);
+                        
+                        document.getElementById('startDate').value = oneMonthAgo.toISOString().split('T')[0];
+                        document.getElementById('endDate').value = today.toISOString().split('T')[0];
+                    }
+                    
+                    // Try to get data from API
+                    const apiUrl = `/discharge-prediction/api/stations/${window.currentStation.station_id}/telemetry/?predictions_only=true&start_date=${document.getElementById('startDate').value}&end_date=${document.getElementById('endDate').value}`;
+                    
+                    fetch(apiUrl)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (!data.success || !data.telemetry_data || !data.telemetry_data.predictions || data.telemetry_data.predictions.length === 0) {
+                                throw new Error('No data available for selected date range');
+                            }
+                            
+                            // Generate Excel with the prediction data
+                            generateExcel(data.telemetry_data.predictions);
+                        })
+                        .catch(error => {
+                            console.error('Error downloading data:', error);
+                            alert('Error: ' + (error.message || 'Failed to download data'));
+                            // Reset button
+                            exportBtn.innerHTML = originalText;
+                            exportBtn.disabled = false;
+                        });
+                } else {
+                    // We have data in the table, use it directly
+                    generateExcel(tableData);
+                }
+            } catch (error) {
+                console.error('Error preparing Excel data:', error);
+                alert('Error: ' + (error.message || 'Failed to prepare data for Excel export'));
+                // Reset button
+                exportBtn.innerHTML = originalText;
+                exportBtn.disabled = false;
+            }
+            
+            // Function to generate Excel file using SheetJS
+            function generateExcel(data) {
+                try {
+                    // Create workbook and worksheet
+                    const wb = XLSX.utils.book_new();
+                    
+                    // Format data for worksheet
+                    const wsData = [
+                        ['Date', 'Discharge (m³/s)', 'Energy (MWh)']
+                    ];
+                    
+                    data.forEach(item => {
+                        const date = item.date ? new Date(item.date) : new Date();
+                        wsData.push([
+                            date,
+                            Number(item.discharge) || 0,
+                            Number(item.energy) || 0
+                        ]);
+                    });
+                    
+                    // Create worksheet
+                    const ws = XLSX.utils.aoa_to_sheet(wsData);
+                    
+                    // Set column formats
+                    const fmt = '0.000';
+                    for (let i = 2; i <= data.length + 1; i++) {
+                        const dischargeCell = XLSX.utils.encode_cell({r: i, c: 1}); // B2, B3, etc.
+                        const energyCell = XLSX.utils.encode_cell({r: i, c: 2});    // C2, C3, etc.
+                        
+                        if (!ws[dischargeCell]) ws[dischargeCell] = { t: 'n', v: 0 };
+                        if (!ws[energyCell]) ws[energyCell] = { t: 'n', v: 0 };
+                        
+                        ws[dischargeCell].z = fmt;
+                        ws[energyCell].z = fmt;
+                    }
+                    
+                    // Add the worksheet to the workbook
+                    XLSX.utils.book_append_sheet(wb, ws, 'Discharge Predictions');
+                    
+                    // Generate filename
+                    let filename = 'discharge_forecast';
+                    if (window.currentStation && window.currentStation.name) {
+                        filename = `${window.currentStation.name}_${filename}`;
+                    }
+                    
+                    // Add date range to filename if available
+                    const startDateVal = document.getElementById('startDate').value;
+                    const endDateVal = document.getElementById('endDate').value;
+                    if (startDateVal && endDateVal) {
+                        filename += `_${startDateVal}_to_${endDateVal}`;
+                    }
+                    
+                    // Write and download the file
+                    XLSX.writeFile(wb, `${filename}.xlsx`);
+                    
+                } catch (e) {
+                    console.error('Error generating Excel file:', e);
+                    alert('Error creating Excel file: ' + e.message);
+                } finally {
+                    // Reset button
+                    exportBtn.innerHTML = originalText;
+                    exportBtn.disabled = false;
+                }
+            }
+        }
+        
+        // Attach to button directly and ensure a station is selected
+        document.addEventListener('DOMContentLoaded', function() {
+            const exportCsvBtn = document.getElementById('exportDataBtn');
+            if (exportCsvBtn) {
+                // console.log('Export CSV button found in inline script');
+                exportCsvBtn.onclick = () => performExport('csv');
+            }
+            
+            const exportExcelBtn = document.getElementById('exportExcelBtn');
+            if (exportExcelBtn) {
+                // console.log('Export Excel button found in inline script');
+                exportExcelBtn.onclick = performExcelExport;
+            }
+            
+            // Auto-select the first station if none is selected after a short delay
+            setTimeout(function() {
+                if (!window.currentStation) {
+                    // console.log('No station selected, trying to auto-select first station');
+                    const stations = document.querySelectorAll('.station-item');
+                    if (stations && stations.length > 0) {
+                        // console.log('Auto-selecting first station');
+                        stations[0].click();
+                    }
+                }
+            }, 1000);
+        });
+        
+        // Global debug functions - defined after everything else
+        console.log('Defining global debug functions...');
+        
+        window.testAPI = function() {
+            console.log('=== SIMPLE API TEST ===');
+            fetch('/discharge-prediction/api/stations/1/monthly-forecast/')
+                .then(r => r.json())
+                .then(data => console.log('API Response:', data))
+                .catch(e => console.error('API Error:', e));
+        };
+        
+        window.checkTable = function() {
+            const tbody = document.getElementById('monthlyForecastTableBody');
+            console.log('Table element exists:', !!tbody);
+            if (tbody) {
+                console.log('Table innerHTML:', tbody.innerHTML);
+            }
+            return tbody;
+        };
+        
+        window.manualLoad = function() {
+            console.log('=== MANUAL LOAD TEST ===');
+            if (typeof loadMonthlyForecast === 'function') {
+                loadMonthlyForecast('1');
+            } else {
+                console.error('loadMonthlyForecast function not available');
+            }
+        };
+        
+        window.insertTestData = function() {
+            console.log('=== INSERTING TEST DATA ===');
+            const tbody = document.getElementById('monthlyForecastTableBody');
+            if (tbody) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td>September 2025</td>
+                        <td>90.895</td>
+                        <td>21423</td>
+                        <td><span style="background: #27ae60; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>October 2025</td>
+                        <td>22137</td>
+                        <td>93.907</td>
+                        <td><span style="background: #27ae60; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Completed</span></td>
+                    </tr>
+                `;
+                console.log('Test data inserted successfully');
+            } else {
+                console.error('Table element not found');
+            }
+        };
+        
+        // Monthly forecast pagination variables
+        let currentMonthlyPage = 1;
+        let monthlyRowsPerPage = 3; // Show latest 3 months by default
+        let allMonthlyData = [];
+        
+        // Create a working loadMonthlyForecast function with pagination
+        window.loadMonthlyForecast = function(stationId, page = 1) {
+            console.log('=== GLOBAL LOAD MONTHLY FORECAST ===');
+            console.log('Station ID:', stationId, 'Page:', page);
+            
+            const tbody = document.getElementById('monthlyForecastTableBody');
+            if (!tbody) {
+                console.error('Table element not found');
+                return;
+            }
+            
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 10px;">Loading monthly forecast data...</td></tr>';
+            
+            fetch(`/discharge-prediction/api/stations/${stationId}/monthly-forecast/?page=${page}&limit=${monthlyRowsPerPage}`)
+                .then(response => {
+                    console.log('Response status:', response.status);
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('API Response:', data);
+                    if (data.success && data.monthly_forecasts && data.monthly_forecasts.length > 0) {
+                        // Store pagination info (if provided)
+                        currentMonthlyPage = data.current_page || 1;
+                        allMonthlyData = data;
+                        
+                        let tableHTML = '';
+                        data.monthly_forecasts.forEach(forecast => {
+                            const monthYear = `${forecast.month_name} ${forecast.year}`;
+                            const avgDischarge = forecast.average_discharge ? forecast.average_discharge.toFixed(3) : 'N/A';
+                            const monthlyEnergy = forecast.monthly_energy ? forecast.monthly_energy.toFixed(0) : 'N/A';
+                            const statusStyle = 'background: #27ae60; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;';
+                            
+                            tableHTML += `
+                                <tr>
+                                    <td>${monthYear}</td>
+                                    <td>${avgDischarge}</td>
+                                    <td>${monthlyEnergy}</td>
+                                    <td><span style="${statusStyle}">Completed</span></td>
+                                </tr>
+                            `;
+                        });
+                        tbody.innerHTML = tableHTML;
+                        
+                        // Only show pagination controls if API provided pagination data AND total records > 3
+                        if (data.total_records && data.total_records > 3 && data.total_pages && data.total_pages > 1) {
+                            updateMonthlyPaginationControls(data);
+                        } else {
+                            // Hide pagination when ≤3 records or no pagination data
+                            clearMonthlyPaginationControls();
+                        }
+                        
+                        console.log(`Monthly forecast data loaded successfully. Total records: ${data.total_records}, Showing: ${data.monthly_forecasts.length}`);
+                    } else {
+                        tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 10px;">No monthly forecast data available.</td></tr>';
+                        // Clear pagination controls
+                        clearMonthlyPaginationControls();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading monthly forecast:', error);
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 10px;">Error loading monthly forecast data</td></tr>';
+                    clearMonthlyPaginationControls();
+                });
+        };
+        
+        // Update pagination controls for monthly forecast
+        function updateMonthlyPaginationControls(data) {
+            let paginationContainer = document.getElementById('monthlyPaginationContainer');
+            
+            // Create pagination container if it doesn't exist
+            if (!paginationContainer) {
+                const monthlySection = document.querySelector('.monthly-forecast-section .water-level-table');
+                if (monthlySection) {
+                    paginationContainer = document.createElement('div');
+                    paginationContainer.id = 'monthlyPaginationContainer';
+                    paginationContainer.className = 'table-pagination';
+                    monthlySection.appendChild(paginationContainer);
+                }
+            }
+            
+            if (!paginationContainer) return;
+            
+            // Only show pagination if:
+            // 1. Total records > 3 (our condition)
+            // 2. Multiple pages exist
+            // 3. Pagination data is available from API
+            if (!data.total_records || data.total_records <= 3 || !data.total_pages || data.total_pages <= 1) {
+                paginationContainer.style.display = 'none';
+                paginationContainer.innerHTML = '';
+                console.log('Pagination hidden: total_records =', data.total_records, 'total_pages =', data.total_pages);
+                return;
+            }
+            
+            // Show pagination controls
+            paginationContainer.style.display = 'flex';
+            
+            let paginationHTML = `
+                <button class="pagination-btn" onclick="previousMonthlyPage()" ${!data.has_previous ? 'disabled' : ''}>
+                    ← Previous
+                </button>
+                <span style="margin: 0 15px; font-size: 16px;">
+                    Page ${data.current_page} of ${data.total_pages} (${data.total_records} total records)
+                </span>
+                <button class="pagination-btn" onclick="nextMonthlyPage()" ${!data.has_next ? 'disabled' : ''}>
+                    Next →
+                </button>
+            `;
+            
+            paginationContainer.innerHTML = paginationHTML;
+            console.log('Pagination shown: Page', data.current_page, 'of', data.total_pages, 'with', data.total_records, 'total records');
+        }
+        
+        // Clear pagination controls
+        function clearMonthlyPaginationControls() {
+            const paginationContainer = document.getElementById('monthlyPaginationContainer');
+            if (paginationContainer) {
+                paginationContainer.style.display = 'none';
+                paginationContainer.innerHTML = '';
+                console.log('Monthly pagination controls cleared and hidden');
+            }
+        }
+        
+        // Monthly forecast pagination functions
+        window.previousMonthlyPage = function() {
+            if (currentStation && allMonthlyData && allMonthlyData.has_previous) {
+                window.loadMonthlyForecast(currentStation.station_id, currentMonthlyPage - 1);
+            }
+        };
+        
+        window.nextMonthlyPage = function() {
+            if (currentStation && allMonthlyData && allMonthlyData.has_next) {
+                window.loadMonthlyForecast(currentStation.station_id, currentMonthlyPage + 1);
+            }
+        };
+        
+        console.log('Debug functions defined successfully');
+        
+        // Auto-load monthly forecast when page is ready
+        setTimeout(function() {
+            console.log('Auto-loading monthly forecast for default station...');
+            window.loadMonthlyForecast('1');
+        }, 2000);
+        
+        // Test function to manually click the second station
+        window.testStationSwitch = function() {
+            console.log('=== TESTING STATION SWITCH ===');
+            const stationItems = document.querySelectorAll('.station-item');
+            console.log('Found station items:', stationItems.length);
+            
+            stationItems.forEach((item, index) => {
+                console.log(`Station item ${index}:`, item.textContent.trim());
+            });
+            
+            if (stationItems.length > 1) {
+                console.log('Clicking on second station...');
+                stationItems[1].click();
+            } else {
+                console.log('Not enough stations to switch');
+            }
+        };
+        
+        // Function to check current station info
+        window.checkCurrentStation = function() {
+            console.log('Current station (local):', currentStation);
+            console.log('Current station (window):', window.currentStation);
+            if (window.currentStation) {
+                console.log('Station ID:', window.currentStation.station_id);
+                console.log('Station name:', window.currentStation.name);
+            }
+        };
+        
+        // Test function to manually load station 2 monthly forecast
+        window.testStation2 = function() {
+            console.log('=== TESTING STATION 2 MONTHLY FORECAST ===');
+            window.loadMonthlyForecast('2');
+        };
+        
+        // Test function to manually load station 1 monthly forecast  
+        window.testStation1 = function() {
+            console.log('=== TESTING STATION 1 MONTHLY FORECAST ===');
+            window.loadMonthlyForecast('1');
+        };
+        
+        // Force select station 2 with all debugging
+        window.forceSelectStation2 = function() {
+            console.log('=== FORCE SELECT STATION 2 ===');
+            const stations = window.stationsData || [];
+            console.log('Available stations:', stations);
+            
+            const station2 = stations.find(s => s.station_id === '2');
+            console.log('Found station 2:', station2);
+            
+            if (station2) {
+                console.log('Calling selectStation with station 2 data');
+                selectStation(station2);
+            } else {
+                console.error('Station 2 not found in stations data');
+            }
+        };
+    </script>
+</body>
+</html>

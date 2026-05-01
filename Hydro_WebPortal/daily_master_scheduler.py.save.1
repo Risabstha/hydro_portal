@@ -1,0 +1,32 @@
+port os
+import django
+import schedule
+import time
+import subprocess
+import sys
+import argparse
+from datetime import date, timedelta
+from django.utils import timezone
+
+# Set up Django environment
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Hydro_WebPortal.settings')
+django.setup()
+
+from discharge_prediction.models import DischargeStation, ERA5Data
+from discharge_prediction.era5_utils import ERA5Downloader
+
+
+def load_env_file(path):
+    """Load KEY=VALUE lines from a file into os.environ (non-destructive)."""
+    if not path or not os.path.exists(path):
+        return
+    try:
+        with open(path, 'r') as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith('#') or '=' not in line:
+                    continue
+                k, v = line.split('=', 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+    

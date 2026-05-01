@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    {% load static %}
+    <!-- Favicon - directly referenced with file path for better browser compatibility -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="{% static 'images/APN-logo.png' %}"
+    />
+    <link rel="manifest" href="{% static 'manifest.json' %}" />
+    <link rel="stylesheet" href="{% static 'css/home.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/alerts.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/modal_close.css' %}" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <h2>Hydro Antarikchya</h2>
+        </div>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="#home" class="nav-link">Home</a>
+          </li>
+          {% comment %}
+          <li class="nav-item">
+            <a href="#about" class="nav-link">About</a>
+          </li>
+          {% endcomment %}
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">Contact</a>
+          </li>
+          <li class="nav-item">
+            <button class="sign-in-btn" onclick="openLoginModal()">
+              Sign In
+            </button>
+          </li>
+        </ul>
+        <div class="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1 class="hero-title">Hydro Antarikchya <br /></h1>
+            <p class="hero-description">
+              Hydro Antarikchya is a smart tool that provides key insights for
+              the development, operation, and hazard assessment of hydropower
+              projects using satellite-derived and other relevant data.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-waves">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path
+            d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
+          ></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Discover Hydropower</h2>
+          <p>Explore the key features of our hydropower analysis platform</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Watershed Delineation Card -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-map-marked-alt"></i>
+            </div>
+            <h3>Watershed Delineation</h3>
+            <p>
+              Advanced watershed boundary analysis using MERIT-Hydro datasets
+              with high accuracy.
+            </p>
+            <button
+              class="feature-btn"
+              onclick="window.location.href = '/delineation/'"
+            >
+              Start Delineation
+            </button>
+          </div>
+
+          <!-- Discharge Prediction Card -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Discharge Prediction</h3>
+            <p>
+              AI-powered discharge prediction using station-specific
+              hydrogeology models for hydropower stations.
+            </p>
+            <button
+              class="feature-btn"
+              onclick="window.location.href = '/discharge-prediction/'"
+            >
+              Select Station
+            </button>
+          </div>
+
+          <!-- Interactive Mapping Card -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-globe-asia"></i>
+            </div>
+            <h3>Hazard Mapping</h3>
+            <p>
+              Visualization to identify and display areas susceptible to risks
+              from natural disasters.
+            </p>
+            <!-- <button class="feature-btn" onclick="#">
+                        Comming Soon
+                    </button> -->
+            <a
+              href="https://main.antarikchya.org.np/uploads/public/visualizations/maps/illam-trial/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="feature-btn"
+            >
+              Visualize
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    {% comment %}
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-content">
+          <div class="about-text">
+            <h2>About Nepal Watersheds Portal</h2>
+            <p>
+              Our portal provides advanced watershed delineation capabilities
+              for Nepal using state-of-the-art MERIT-Hydro datasets. Built for
+              researchers, engineers, and water resource professionals who need
+              accurate hydrological analysis.
+            </p>
+            <div class="about-features">
+              <div class="about-feature">
+                <i class="fas fa-map"></i>
+                <span>Complete Nepal Coverage</span>
+              </div>
+              <div class="about-feature">
+                <i class="fas fa-code"></i>
+                <span>Open Source Technology</span>
+              </div>
+              <div class="about-feature">
+                <i class="fas fa-users"></i>
+                <span>Research Community</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-visual">
+            <div class="about-stats">
+              <div class="stat-card">
+                <h3>100%</h3>
+                <p>Nepal Coverage</p>
+              </div>
+              <div class="stat-card">
+                <h3>MERIT</h3>
+                <p>Hydro Dataset</p>
+              </div>
+              <div class="stat-card">
+                <h3>Real-time</h3>
+                <p>Processing</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    {% endcomment %}
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Hydro Antarikchya</h3>
+            <p>
+              Advanced watershed delineation portal for accurate hydrological
+              analysis in Nepal.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="/delineation/">Delineation Tool</a></li>
+              <li><a href="/discharge-prediction/">Discharge Prediction</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Contact</h4>
+            <p>
+              For technical support and inquiries about watershed delineation
+              services. Mail us: info@antarikchya.org.np
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="year"></span> Antarikchya Pratisthan Nepal</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal-overlay">
+      <div class="modal-container">
+        <div class="modal-content">
+          <button class="modal-close" onclick="closeLoginModal()">
+            &times;
+          </button>
+          <h2 class="modal-title">Sign In</h2>
+          {% if logged_out %}
+          <div
+            class="alert alert-success"
+            role="alert"
+            id="logout-success-message"
+          >
+            You have been successfully logged out.
+          </div>
+          {% endif %}
+          <form
+            method="post"
+            action="{% url 'users:login' %}"
+            class="login-form"
+          >
+            {% csrf_token %}
+            <!-- Adding hidden input for CSRF token as a backup -->
+            <input
+              type="hidden"
+              name="csrfmiddlewaretoken"
+              value="{{ csrf_token }}"
+            />
+            <div class="form-group">
+              <input
+                type="email"
+                name="username"
+                placeholder="Email or mobile number"
+                required
+                class="form-input"
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+                class="form-input"
+              />
+            </div>
+            <button type="submit" class="signin-btn">Sign In</button>
+            <div class="form-options">
+              <div class="remember-me">
+                <input type="checkbox" id="remember" name="remember" />
+                <label for="remember">Remember me</label>
+              </div>
+            </div>
+            <p class="help-text">
+              <a href="{% url 'users:password_reset' %}">Forgot password?</a>
+            </p>
+            <p class="signup-text">
+              New to Hydro Portal?
+              <a href="{% url 'users:register' %}">Sign up now</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'js/home.js' %}"></script>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script>
+      function openLoginModal() {
+        const modal = document.getElementById("loginModal");
+        modal.classList.add("show");
+        document.body.classList.add("modal-open");
+
+        // Hide logout message when opening the modal via button click
+        // This prevents the message from showing when a user logs out and then clicks sign in without refreshing
+        const logoutAlert = document.querySelector(
+          "#loginModal .alert-success",
+        );
+        if (logoutAlert) {
+          logoutAlert.style.display = "none";
+        }
+
+        // Refresh CSRF token when opening modal
+        updateCsrfToken();
+      }
+
+      function closeLoginModal() {
+        const modal = document.getElementById("loginModal");
+        modal.classList.remove("show");
+        document.body.classList.remove("modal-open");
+      }
+
+      // Function to update CSRF token in the form
+      function updateCsrfToken() {
+        // Get the CSRF token from cookie
+        function getCookie(name) {
+          let cookieValue = null;
+          if (document.cookie && document.cookie !== "") {
+            const cookies = document.cookie.split(";");
+            for (let i = 0; i < cookies.length; i++) {
+              const cookie = cookies[i].trim();
+              if (cookie.substring(0, name.length + 1) === name + "=") {
+                cookieValue = decodeURIComponent(
+                  cookie.substring(name.length + 1),
+                );
+                break;
+              }
+            }
+          }
+          return cookieValue;
+        }
+
+        // Get CSRF token from cookie
+        const csrftoken = getCookie("csrftoken");
+
+        // Update both the Django {% csrf_token %} generated input and our backup
+        const csrfInputs = document.querySelectorAll(
+          'input[name="csrfmiddlewaretoken"]',
+        );
+        csrfInputs.forEach((input) => {
+          input.value = csrftoken;
+        });
+      }
+
+      // Close modal when clicking outside
+      document
+        .getElementById("loginModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) {
+            closeLoginModal();
+          }
+        });
+
+      // Close modal on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeLoginModal();
+        }
+      });
+
+      // Ensure modal is hidden on page load
+      window.addEventListener("DOMContentLoaded", function () {
+        const modal = document.getElementById("loginModal");
+        modal.classList.remove("show");
+        document.body.classList.remove("modal-open");
+
+        // Initialize CSRF token
+        updateCsrfToken();
+
+        // Check if we need to show the login modal due to a redirect after logout
+        if (localStorage.getItem("freshLogout") === "true") {
+          // Clear the flag
+          localStorage.removeItem("freshLogout");
+
+          // We don't want to show the logout message when opening login modal via JS after logout
+          const logoutMessage = document.getElementById(
+            "logout-success-message",
+          );
+          if (logoutMessage) {
+            logoutMessage.style.display = "none";
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

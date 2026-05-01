@@ -1,0 +1,1294 @@
+2025-10-27 05:23:40,705 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-10-27 05:23:40,729 - discharge_prediction.management.commands.download_era5_data - ERROR - Fatal error in ERA5 download pipeline: Missing/incomplete configuration file: /home/hydro/.cdsapirc
+2025-10-27 05:32:13,994 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-10-27 05:32:14,048 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-01 to 2025-09-12
+2025-10-27 05:32:14,048 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-10-27 05:32:14,048 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Lower likhu (27.4051, 86.24097)
+2025-10-27 05:32:14,051 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-01 to 2025-04-01
+2025-10-27 05:32:14,062 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-01 to 2025-04-01 to: /tmp/tmpggekvn62.nc
+2025-10-27 05:32:14,244 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:32:14,284 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 05:32:24,285 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-01 to 2025-04-01 to: /tmp/tmpggekvn62.nc
+2025-10-27 05:32:24,319 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:32:24,352 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 05:32:34,352 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-01 to 2025-04-01 to: /tmp/tmpggekvn62.nc
+2025-10-27 05:32:34,388 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:32:34,430 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-01 to 2025-04-01: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:32:34,430 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-01: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:32:34,430 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 05:32:34,436 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 05:32:34,438 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-02 to 2025-04-02
+2025-10-27 05:32:34,439 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-02 to 2025-04-02 to: /tmp/tmpt0784dcp.nc
+2025-10-27 05:32:34,476 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:32:34,513 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 05:32:44,514 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-02 to 2025-04-02 to: /tmp/tmpt0784dcp.nc
+2025-10-27 05:32:44,547 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:32:44,581 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 05:32:54,583 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-02 to 2025-04-02 to: /tmp/tmpt0784dcp.nc
+2025-10-27 05:32:54,619 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:32:54,700 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-02 to 2025-04-02: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:32:54,700 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-02: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:32:54,700 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 05:32:54,701 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 05:32:54,704 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-03 to 2025-04-03
+2025-10-27 05:32:54,705 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-03 to 2025-04-03 to: /tmp/tmp5e9t020n.nc
+2025-10-27 05:32:54,740 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:32:54,780 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 05:33:04,781 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-03 to 2025-04-03 to: /tmp/tmp5e9t020n.nc
+2025-10-27 05:33:04,820 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:33:04,858 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 05:33:14,859 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-03 to 2025-04-03 to: /tmp/tmp5e9t020n.nc
+2025-10-27 05:33:14,896 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:33:14,930 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-03 to 2025-04-03: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:33:14,930 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-03: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:33:14,931 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 05:33:14,932 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 05:33:14,935 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-04 to 2025-04-04
+2025-10-27 05:33:14,942 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-04 to 2025-04-04 to: /tmp/tmpvy_aul8i.nc
+2025-10-27 05:33:14,976 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:33:15,012 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 05:33:25,013 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-04 to 2025-04-04 to: /tmp/tmpvy_aul8i.nc
+2025-10-27 05:33:25,055 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:33:25,096 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 05:33:35,096 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-04 to 2025-04-04 to: /tmp/tmpvy_aul8i.nc
+2025-10-27 05:33:35,130 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:33:35,165 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-04 to 2025-04-04: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:33:35,165 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-04: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:33:35,166 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 05:33:35,167 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 05:33:35,169 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-05 to 2025-04-05
+2025-10-27 05:33:35,170 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-05 to 2025-04-05 to: /tmp/tmp3nc4eqlq.nc
+2025-10-27 05:33:35,201 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:33:35,244 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 05:33:45,245 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-05 to 2025-04-05 to: /tmp/tmp3nc4eqlq.nc
+2025-10-27 05:33:45,278 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:33:45,312 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 05:33:55,312 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-05 to 2025-04-05 to: /tmp/tmp3nc4eqlq.nc
+2025-10-27 05:33:55,347 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:33:55,380 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-05 to 2025-04-05: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:33:55,381 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-05: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:33:55,381 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 05:33:55,382 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 05:33:55,389 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-06 to 2025-04-06
+2025-10-27 05:33:55,390 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-06 to 2025-04-06 to: /tmp/tmpfrukrlck.nc
+2025-10-27 05:33:55,424 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:33:55,458 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 05:34:05,459 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-06 to 2025-04-06 to: /tmp/tmpfrukrlck.nc
+2025-10-27 05:34:05,495 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:34:05,530 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 05:34:15,532 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-06 to 2025-04-06 to: /tmp/tmpfrukrlck.nc
+2025-10-27 05:34:15,567 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:34:15,601 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-06 to 2025-04-06: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:34:15,601 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-06: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 05:34:15,602 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 05:34:15,603 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 05:34:15,605 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-07 to 2025-04-07
+2025-10-27 05:34:15,606 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-07 to 2025-04-07 to: /tmp/tmp7w0t3u1c.nc
+2025-10-27 05:34:15,639 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 05:34:15,709 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 06:58:25,438 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-10-27 06:58:25,473 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-01 to 2025-09-12
+2025-10-27 06:58:25,473 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-10-27 07:02:41,468 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-10-27 07:02:41,501 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-01 to 2025-09-12
+2025-10-27 07:02:41,501 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-10-27 07:02:41,501 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Lower likhu (27.4051, 86.24097)
+2025-10-27 07:02:41,504 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-01 to 2025-04-01
+2025-10-27 07:02:41,506 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-01 to 2025-04-01 to: /tmp/tmpmmv2pe6z.nc
+2025-10-27 07:02:41,686 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:02:41,717 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 07:02:51,717 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-01 to 2025-04-01 to: /tmp/tmpmmv2pe6z.nc
+2025-10-27 07:02:51,783 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:02:51,813 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 07:03:01,814 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-01 to 2025-04-01 to: /tmp/tmpmmv2pe6z.nc
+2025-10-27 07:03:01,845 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:03:01,875 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-01 to 2025-04-01: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:03:01,875 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-01: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:03:01,875 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 07:03:01,878 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 07:03:01,880 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-02 to 2025-04-02
+2025-10-27 07:03:01,881 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-02 to 2025-04-02 to: /tmp/tmp1v7zoalo.nc
+2025-10-27 07:03:01,911 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:03:01,943 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 07:03:11,944 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-02 to 2025-04-02 to: /tmp/tmp1v7zoalo.nc
+2025-10-27 07:03:11,974 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:03:12,007 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 07:03:22,008 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-02 to 2025-04-02 to: /tmp/tmp1v7zoalo.nc
+2025-10-27 07:03:22,037 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:03:22,066 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-02 to 2025-04-02: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:03:22,067 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-02: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:03:22,067 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 07:03:22,068 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 07:03:22,069 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-03 to 2025-04-03
+2025-10-27 07:03:22,070 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-03 to 2025-04-03 to: /tmp/tmp5e6ghlt2.nc
+2025-10-27 07:03:22,098 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:03:22,127 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 07:03:32,131 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-03 to 2025-04-03 to: /tmp/tmp5e6ghlt2.nc
+2025-10-27 07:03:32,161 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:03:32,193 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 07:03:42,194 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-03 to 2025-04-03 to: /tmp/tmp5e6ghlt2.nc
+2025-10-27 07:03:42,224 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:03:42,254 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-03 to 2025-04-03: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:03:42,254 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-03: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:03:42,254 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 07:03:42,256 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 07:03:42,257 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-04 to 2025-04-04
+2025-10-27 07:03:42,258 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-04 to 2025-04-04 to: /tmp/tmp8bx3x8uk.nc
+2025-10-27 07:03:42,288 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:03:42,319 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 07:03:52,320 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-04 to 2025-04-04 to: /tmp/tmp8bx3x8uk.nc
+2025-10-27 07:03:52,350 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:03:52,385 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 07:04:02,385 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-04 to 2025-04-04 to: /tmp/tmp8bx3x8uk.nc
+2025-10-27 07:04:02,415 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:04:02,444 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-04 to 2025-04-04: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:04:02,444 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-04: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:04:02,445 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 07:04:02,446 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 07:04:02,448 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-05 to 2025-04-05
+2025-10-27 07:04:02,449 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-05 to 2025-04-05 to: /tmp/tmp6zlexz_y.nc
+2025-10-27 07:04:02,479 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:04:02,517 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 07:04:12,518 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-05 to 2025-04-05 to: /tmp/tmp6zlexz_y.nc
+2025-10-27 07:04:12,553 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:04:12,584 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 07:04:22,586 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-05 to 2025-04-05 to: /tmp/tmp6zlexz_y.nc
+2025-10-27 07:04:22,621 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:04:22,654 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-05 to 2025-04-05: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:04:22,655 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-05: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:04:22,655 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 07:04:22,656 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 07:04:22,658 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-06 to 2025-04-06
+2025-10-27 07:04:22,660 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-06 to 2025-04-06 to: /tmp/tmp9ecqko5m.nc
+2025-10-27 07:04:22,689 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:04:22,723 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 07:04:32,723 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-06 to 2025-04-06 to: /tmp/tmp9ecqko5m.nc
+2025-10-27 07:04:32,755 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:04:32,790 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 07:04:42,791 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-06 to 2025-04-06 to: /tmp/tmp9ecqko5m.nc
+2025-10-27 07:04:42,824 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:04:42,856 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-06 to 2025-04-06: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:04:42,856 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-06: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:04:42,856 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 07:04:42,857 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 07:04:42,859 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-07 to 2025-04-07
+2025-10-27 07:04:42,862 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-07 to 2025-04-07 to: /tmp/tmpmhf920pv.nc
+2025-10-27 07:04:42,893 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:04:42,924 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 07:04:52,925 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-07 to 2025-04-07 to: /tmp/tmpmhf920pv.nc
+2025-10-27 07:04:52,988 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:04:53,019 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 07:05:03,020 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-07 to 2025-04-07 to: /tmp/tmpmhf920pv.nc
+2025-10-27 07:05:03,051 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:05:03,082 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-07 to 2025-04-07: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:05:03,082 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-07: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:05:03,082 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 07:05:03,088 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 07:05:03,091 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-08 to 2025-04-08
+2025-10-27 07:05:03,093 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-08 to 2025-04-08 to: /tmp/tmphsm2mk87.nc
+2025-10-27 07:05:03,123 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:05:03,160 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 07:05:13,161 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-08 to 2025-04-08 to: /tmp/tmphsm2mk87.nc
+2025-10-27 07:05:13,191 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:05:13,221 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 07:05:23,221 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-08 to 2025-04-08 to: /tmp/tmphsm2mk87.nc
+2025-10-27 07:05:23,253 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:05:23,285 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-08 to 2025-04-08: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:05:23,286 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-08: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:05:23,286 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 07:05:23,291 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 07:05:23,293 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-09 to 2025-04-09
+2025-10-27 07:05:23,295 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-09 to 2025-04-09 to: /tmp/tmp997an5on.nc
+2025-10-27 07:05:23,325 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:05:23,354 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 07:05:33,355 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-09 to 2025-04-09 to: /tmp/tmp997an5on.nc
+2025-10-27 07:05:33,386 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:05:33,414 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 07:05:43,415 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-09 to 2025-04-09 to: /tmp/tmp997an5on.nc
+2025-10-27 07:05:43,451 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:05:43,485 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for 2025-04-09 to 2025-04-09: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:05:43,486 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-09: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+2025-10-27 07:05:43,486 - discharge_prediction.management.commands.download_era5_data - ERROR - Exception type: Exception
+2025-10-27 07:05:43,487 - discharge_prediction.management.commands.download_era5_data - ERROR - Full traceback: Traceback (most recent call last):
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 459, in _api
+    result.raise_for_status()
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/management/commands/download_era5_data.py", line 271, in download_station_data
+    era5_data = self.downloader.download_for_station(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 1202, in download_for_station
+    surface_file = self._download_single_day_surface(area, current_date, month_end, variables)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 403, in _download_single_day_surface
+    raise e
+  File "/var/www/hydro_portal/Hydro_WebPortal/discharge_prediction/era5_utils.py", line 396, in _download_single_day_surface
+    self.cds_client.retrieve("reanalysis-era5-land", request, tmp_filename)
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 381, in retrieve
+    result = self._api("%s/resources/%s" % (self.url, name), request, "POST")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/hydro_portal/venv/lib/python3.12/site-packages/cdsapi/api.py", line 481, in _api
+    raise Exception(error)
+Exception: Exception: Climate Data Store API endpoint not found
+
+It seems you are trying to access an API endpoint that does not exist.
+
+It is possible that you are pointing to an outdated API endpoint which has been removed/renamed. 
+
+Your api client version and/or configuration file may need to be updated.
+
+For users of the standard cdsapi Python library, please proceed as follows:
+- update your cdsapi client to the latest version available
+- update your .cdsapirc file as expected ("url" should be set to https://cds.climate.copernicus.eu/api and "key" should be set to your API key WITHOUT the deprecated `<UID>:` prefix)
+
+For users of the ecmwf-datastores-client Python library (recommended for advanced users), please ensure that your ecmwf-datastores-client version is updated and your .ecmwfdatastoresrc file is correctly configured.
+
+If you are trying to access a REST API endpoint directly, please refer to the documentation for more information on how to access REST API endpoints: https://cds.climate.copernicus.eu/how-to-api
+
+2025-10-27 07:05:43,492 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-10 to 2025-04-10
+2025-10-27 07:05:43,495 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-10 to 2025-04-10 to: /tmp/tmp1umxe77u.nc
+2025-10-27 07:05:43,525 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:05:43,556 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 07:05:53,559 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-10 to 2025-04-10 to: /tmp/tmp1umxe77u.nc
+2025-10-27 07:05:53,591 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 07:05:53,621 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...
+2025-10-27 11:09:51,151 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-10-27 11:09:51,414 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-01 to 2025-04-01
+2025-10-27 11:09:51,414 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-10-27 11:09:51,414 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Lower likhu (27.4051, 86.24097)
+2025-10-27 11:09:51,423 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-01 to 2025-04-01
+2025-10-27 11:09:51,428 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-01 to 2025-04-01 to: /tmp/tmpy0_1ftz3.nc
+2025-10-27 11:09:51,608 - ecmwf.datastores.legacy_client - INFO - Request ID is e4ac6fb7-01f4-49ca-87cf-cff5a9ce087f
+2025-10-27 11:09:51,677 - ecmwf.datastores.legacy_client - INFO - status has been updated to accepted
+2025-10-27 11:10:05,140 - ecmwf.datastores.legacy_client - INFO - status has been updated to running
+2025-10-27 11:10:41,377 - ecmwf.datastores.legacy_client - INFO - status has been updated to successful
+2025-10-27 11:10:41,505 - multiurl.base - INFO - Downloading https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-cache-2/2025-10-27/672ef14d65e5749c3f55bd1b26ac8264.zip
+2025-10-27 11:10:41,940 - discharge_prediction.era5_utils - INFO - Downloaded surface file size: 159882 bytes
+2025-10-27 11:10:41,943 - discharge_prediction.era5_utils - INFO - Downloading pressure data for 2025-04-01 to 2025-04-01 to: /tmp/tmpd7wd7bko.nc
+2025-10-27 11:10:43,101 - ecmwf.datastores.legacy_client - INFO - Request ID is aeab9fc2-b723-423b-bf08-48eb4df6e07a
+2025-10-27 11:10:43,173 - ecmwf.datastores.legacy_client - INFO - status has been updated to accepted
+2025-10-27 11:10:57,884 - ecmwf.datastores.legacy_client - INFO - status has been updated to running
+2025-10-27 11:11:34,139 - ecmwf.datastores.legacy_client - INFO - status has been updated to successful
+2025-10-27 11:11:34,374 - multiurl.base - INFO - Downloading https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-cache-2/2025-10-27/97cd7a8c92cd76229a58009032e5b09d.nc
+2025-10-27 11:11:34,766 - discharge_prediction.era5_utils - INFO - Downloaded pressure file size: 28567 bytes
+2025-10-27 11:11:34,766 - discharge_prediction.era5_utils - INFO - Extracting surface ZIP file: /tmp/tmpy0_1ftz3.nc
+2025-10-27 11:11:34,769 - discharge_prediction.era5_utils - INFO - Extracted surface data to: /tmp/tmpttvq7p7z.nc
+2025-10-27 11:11:34,769 - discharge_prediction.era5_utils - INFO - Loading surface data from: /tmp/tmpttvq7p7z.nc
+2025-10-27 11:11:34,994 - discharge_prediction.era5_utils - INFO - Variables at selected grid point: ['t2m', 'tp', 'u10', 'v10']
+2025-10-27 11:11:34,997 - discharge_prediction.era5_utils - INFO - Sample values for t2m: [287.27368 286.7473  289.79883 292.98242 294.50415]
+2025-10-27 11:11:34,998 - discharge_prediction.era5_utils - INFO - Sample values for tp: [1.7240636e-06 0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00]
+2025-10-27 11:11:34,999 - discharge_prediction.era5_utils - INFO - Sample values for u10: [-0.38486958 -0.41520977 -0.06685543  0.6041956   1.0224247 ]
+2025-10-27 11:11:35,000 - discharge_prediction.era5_utils - INFO - Sample values for v10: [-0.95751953 -0.97525215 -0.4578514   0.3090906   0.7600692 ]
+2025-10-27 11:11:35,000 - discharge_prediction.era5_utils - INFO - Loading pressure data from: /tmp/tmpd7wd7bko.nc
+2025-10-27 11:11:35,011 - discharge_prediction.era5_utils - INFO - Selected nearest point for pressure data using variable 'q'
+2025-10-27 11:11:35,060 - discharge_prediction.era5_utils - INFO - Aggregated pressure data: [[0.00608547]]
+2025-10-27 11:11:35,074 - discharge_prediction.era5_utils - INFO - Row for 2025-04-01: t2m=292.3890075683594, tp=0.0007386641809716821, u10=0.4735069274902344, v10=0.08741579204797745, q=0.006085474044084549
+2025-10-27 11:11:35,074 - discharge_prediction.era5_utils - INFO - Mapping specific_humidity for 2025-04-01: 0.006085474044084549
+2025-10-27 11:11:35,075 - discharge_prediction.era5_utils - INFO - Successfully processed daily ERA5 data for 2025-04-01 to 2025-04-01
+2025-10-27 11:11:35,076 - discharge_prediction.management.commands.download_era5_data - INFO - Raw ERA5 data for Lower likhu on 2025-04-01: {'2025-04-01': {'temperature_2m': 292.3890075683594, 'total_precipitation': 0.0007386641809716821, 'u_component_10m': 0.4735069274902344, 'v_component_10m': 0.08741579204797745, 'specific_humidity': 0.006085474044084549, 'is_complete': True}}
+2025-10-27 11:11:35,076 - discharge_prediction.management.commands.download_era5_data - INFO - Attempting fallback mapping for Lower likhu on 2025-04-01
+2025-10-27 11:11:35,076 - discharge_prediction.management.commands.download_era5_data - INFO - Fallback mapped daily data for Lower likhu on 2025-04-01: {'2m_temperature': 292.3890075683594, 'total_precipitation': 0.0007386641809716821, '10m_u_component_of_wind': 0.4735069274902344, '10m_v_component_of_wind': 0.08741579204797745, 'specific_humidity': 0.006085474044084549}
+2025-10-27 11:11:35,090 - discharge_prediction.management.commands.download_era5_data - INFO - Stored 1 records for Lower likhu on 2025-04-01
+2025-10-27 11:11:35,090 - discharge_prediction.management.commands.download_era5_data - INFO - Stored DB values: temp=292.3890075683594, precip=0.0007386641809716821, u10=0.4735069274902344, v10=0.08741579204797745, q=0.006085474044084549
+2025-10-27 11:11:35,099 - discharge_prediction.signals - INFO - Station Lower likhu coordinates: (86.2410, 27.4051)
+2025-10-27 11:11:35,099 - discharge_prediction.signals - INFO - ERA5 download area for Lower likhu: North=86.4910, South=85.9910, West=27.1551, East=27.6551
+2025-10-27 11:11:35,099 - discharge_prediction.management.commands.download_era5_data - INFO - Updated coordinates for Lower likhu: (27.4051, 86.24097)
+2025-10-27 11:11:35,102 - discharge_prediction.management.commands.download_era5_data - INFO - Download complete: 1 records downloaded, 0 errors
+2025-10-27 12:40:22,118 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-10-27 12:40:22,162 - discharge_prediction.management.commands.download_era5_data - ERROR - Fatal error in ERA5 download pipeline: Station with name 'lower linkhu' not found
+2025-10-27 12:40:55,625 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-10-27 12:40:55,659 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-02 to 2025-04-03
+2025-10-27 12:40:55,659 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-10-27 12:40:55,659 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Lower likhu (27.4051, 86.24097)
+2025-10-27 12:40:55,664 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu from 2025-04-02 to 2025-04-02
+2025-10-27 12:40:55,666 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-02 to 2025-04-02 to: /tmp/tmpz76akbn7.nc
+2025-10-27 12:40:55,819 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 12:40:55,858 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 10s...
+2025-10-27 12:41:05,859 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2025-04-02 to 2025-04-02 to: /tmp/tmpz76akbn7.nc
+2025-10-27 12:41:05,896 - cdsapi - INFO - Sending request to https://cds.climate.copernicus.eu/api/resources/reanalysis-era5-land
+2025-10-27 12:41:05,934 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 10s...

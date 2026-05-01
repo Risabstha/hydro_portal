@@ -1,0 +1,9 @@
+2026-03-12 03:27:40,818 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2026-03-12 03:27:41,306 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 2 stations from 2026-02-18 to 2026-03-04
+2026-03-12 03:27:41,307 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2026-03-12 03:27:41,307 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Pilot 1 (27.4051, 86.24097)
+2026-03-12 03:27:41,309 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Pilot 1 from 2026-02-19 to 2026-02-19
+2026-03-12 03:27:41,365 - discharge_prediction.era5_utils - INFO - Downloading surface data for 2026-02-19 to 2026-02-19 to: /tmp/tmpm24zntca.nc
+2026-03-12 03:27:41,531 - ecmwf.datastores.legacy_client - INFO - [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-12 03:27:41,531 - ecmwf.datastores.legacy_client - INFO - Request ID is c31dc45b-9c0f-44fa-a454-2353fc226f79
+2026-03-12 03:27:41,585 - ecmwf.datastores.legacy_client - INFO - status has been updated to accepted

@@ -1,0 +1,3 @@
+INFO 2026-05-01 23:45:02,897 utils 13632 5248 Delineation warmup complete in 15.51s; loaded basins=1, preload_all=False
+INFO 2026-05-01 23:45:03,379 era5_utils 13632 16276 ERA5Downloader consolidated from 5 implementations
+INFO 2026-05-01 23:45:40,209 utils 14748 11248 Delineation warmup complete in 12.26s; loaded basins=1, preload_all=False

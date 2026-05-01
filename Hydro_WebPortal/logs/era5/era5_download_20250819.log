@@ -1,0 +1,239 @@
+2025-08-19 11:26:03,550 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-08-19 11:26:03,550 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:26:03,550 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:26:04,883 - ecmwf.datastores.legacy_client - INFO - [2024-09-26T00:00:00] Watch our [Forum](https://forum.ecmwf.int/) for Announcements, news and other discussed topics.
+2025-08-19 11:26:04,883 - discharge_prediction.era5_utils - INFO - CDS API client initialized successfully
+2025-08-19 11:26:04,927 - django.db.backends - DEBUG - (0.000) SELECT "discharge_prediction_dischargestation"."id", "discharge_prediction_dischargestation"."name", "discharge_prediction_dischargestation"."station_id", "discharge_prediction_dischargestation"."location"::bytea, "discharge_prediction_dischargestation"."latitude", "discharge_prediction_dischargestation"."longitude", "discharge_prediction_dischargestation"."download_area_north", "discharge_prediction_dischargestation"."download_area_west", "discharge_prediction_dischargestation"."download_area_south", "discharge_prediction_dischargestation"."download_area_east", "discharge_prediction_dischargestation"."use_auto_area", "discharge_prediction_dischargestation"."elevation", "discharge_prediction_dischargestation"."catchment_area", "discharge_prediction_dischargestation"."river_name", "discharge_prediction_dischargestation"."country", "discharge_prediction_dischargestation"."operator", "discharge_prediction_dischargestation"."model_file_path", "discharge_prediction_dischargestation"."scaler_file_path", "discharge_prediction_dischargestation"."model_description", "discharge_prediction_dischargestation"."model_performance_score", "discharge_prediction_dischargestation"."is_active", "discharge_prediction_dischargestation"."is_model_ready", "discharge_prediction_dischargestation"."last_forecast_date", "discharge_prediction_dischargestation"."created_at", "discharge_prediction_dischargestation"."updated_at" FROM "discharge_prediction_dischargestation" WHERE UPPER("discharge_prediction_dischargestation"."name"::text) LIKE UPPER('%Lower likhu%') LIMIT 21; args=('%Lower likhu%',); alias=default
+2025-08-19 11:26:04,927 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-20 to 2025-05-12
+2025-08-19 11:26:04,927 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-08-19 11:30:28,180 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-08-19 11:30:28,180 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:30:28,180 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:30:29,066 - ecmwf.datastores.legacy_client - INFO - [2024-09-26T00:00:00] Watch our [Forum](https://forum.ecmwf.int/) for Announcements, news and other discussed topics.
+2025-08-19 11:30:29,066 - discharge_prediction.era5_utils - INFO - CDS API client initialized successfully
+2025-08-19 11:30:29,103 - django.db.backends - DEBUG - (0.016) SELECT "discharge_prediction_dischargestation"."id", "discharge_prediction_dischargestation"."name", "discharge_prediction_dischargestation"."station_id", "discharge_prediction_dischargestation"."location"::bytea, "discharge_prediction_dischargestation"."latitude", "discharge_prediction_dischargestation"."longitude", "discharge_prediction_dischargestation"."download_area_north", "discharge_prediction_dischargestation"."download_area_west", "discharge_prediction_dischargestation"."download_area_south", "discharge_prediction_dischargestation"."download_area_east", "discharge_prediction_dischargestation"."use_auto_area", "discharge_prediction_dischargestation"."elevation", "discharge_prediction_dischargestation"."catchment_area", "discharge_prediction_dischargestation"."river_name", "discharge_prediction_dischargestation"."country", "discharge_prediction_dischargestation"."operator", "discharge_prediction_dischargestation"."model_file_path", "discharge_prediction_dischargestation"."scaler_file_path", "discharge_prediction_dischargestation"."model_description", "discharge_prediction_dischargestation"."model_performance_score", "discharge_prediction_dischargestation"."is_active", "discharge_prediction_dischargestation"."is_model_ready", "discharge_prediction_dischargestation"."last_forecast_date", "discharge_prediction_dischargestation"."created_at", "discharge_prediction_dischargestation"."updated_at" FROM "discharge_prediction_dischargestation" WHERE UPPER("discharge_prediction_dischargestation"."name"::text) LIKE UPPER('%Lower likhu%') LIMIT 21; args=('%Lower likhu%',); alias=default
+2025-08-19 11:30:29,103 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-20 to 2025-05-12
+2025-08-19 11:30:29,103 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-08-19 11:30:29,103 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Lower likhu (27.405139, 86.240972)
+2025-08-19 11:30:29,103 - django.db.backends - DEBUG - (0.000) SELECT 1 AS "a" FROM "discharge_prediction_era5data" WHERE ("discharge_prediction_era5data"."date" = '2025-04-20'::date AND "discharge_prediction_era5data"."station_id" = '39624cf8-4255-4cfc-b9ce-ecfd0f72cc80'::uuid) LIMIT 1; args=(1, datetime.date(2025, 4, 20), UUID('39624cf8-4255-4cfc-b9ce-ecfd0f72cc80')); alias=default
+2025-08-19 11:30:29,103 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu
+2025-08-19 11:30:29,103 - discharge_prediction.era5_utils - INFO - Area type: Custom
+2025-08-19 11:30:29,103 - discharge_prediction.era5_utils - INFO - Bounding box: North=29.0584, West=85.0717, South=25.7984, East=87.4317
+2025-08-19 11:30:29,103 - discharge_prediction.era5_utils - INFO - Area size: 3.26° lat × 2.36° lon
+2025-08-19 11:30:29,767 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 60s...
+2025-08-19 11:32:13,405 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-08-19 11:32:13,405 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:32:13,405 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:32:14,505 - ecmwf.datastores.legacy_client - INFO - [2024-09-26T00:00:00] Watch our [Forum](https://forum.ecmwf.int/) for Announcements, news and other discussed topics.
+2025-08-19 11:32:14,505 - discharge_prediction.era5_utils - INFO - CDS API client initialized successfully
+2025-08-19 11:32:14,539 - django.db.backends - DEBUG - (0.000) SELECT "discharge_prediction_dischargestation"."id", "discharge_prediction_dischargestation"."name", "discharge_prediction_dischargestation"."station_id", "discharge_prediction_dischargestation"."location"::bytea, "discharge_prediction_dischargestation"."latitude", "discharge_prediction_dischargestation"."longitude", "discharge_prediction_dischargestation"."download_area_north", "discharge_prediction_dischargestation"."download_area_west", "discharge_prediction_dischargestation"."download_area_south", "discharge_prediction_dischargestation"."download_area_east", "discharge_prediction_dischargestation"."use_auto_area", "discharge_prediction_dischargestation"."elevation", "discharge_prediction_dischargestation"."catchment_area", "discharge_prediction_dischargestation"."river_name", "discharge_prediction_dischargestation"."country", "discharge_prediction_dischargestation"."operator", "discharge_prediction_dischargestation"."model_file_path", "discharge_prediction_dischargestation"."scaler_file_path", "discharge_prediction_dischargestation"."model_description", "discharge_prediction_dischargestation"."model_performance_score", "discharge_prediction_dischargestation"."is_active", "discharge_prediction_dischargestation"."is_model_ready", "discharge_prediction_dischargestation"."last_forecast_date", "discharge_prediction_dischargestation"."created_at", "discharge_prediction_dischargestation"."updated_at" FROM "discharge_prediction_dischargestation" WHERE UPPER("discharge_prediction_dischargestation"."name"::text) LIKE UPPER('%Lower likhu%') LIMIT 21; args=('%Lower likhu%',); alias=default
+2025-08-19 11:32:14,539 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-20 to 2025-04-26
+2025-08-19 11:32:14,539 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-08-19 11:32:14,539 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Lower likhu (27.405139, 86.240972)
+2025-08-19 11:32:14,539 - django.db.backends - DEBUG - (0.000) SELECT 1 AS "a" FROM "discharge_prediction_era5data" WHERE ("discharge_prediction_era5data"."date" = '2025-04-20'::date AND "discharge_prediction_era5data"."station_id" = '39624cf8-4255-4cfc-b9ce-ecfd0f72cc80'::uuid) LIMIT 1; args=(1, datetime.date(2025, 4, 20), UUID('39624cf8-4255-4cfc-b9ce-ecfd0f72cc80')); alias=default
+2025-08-19 11:32:14,539 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu
+2025-08-19 11:32:14,539 - discharge_prediction.era5_utils - INFO - Area type: Custom
+2025-08-19 11:32:14,539 - discharge_prediction.era5_utils - INFO - Bounding box: North=29.0584, West=85.0717, South=25.7984, East=87.4317
+2025-08-19 11:32:14,539 - discharge_prediction.era5_utils - INFO - Area size: 3.26° lat × 2.36° lon
+2025-08-19 11:32:15,261 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 60s...
+2025-08-19 11:33:36,668 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-08-19 11:33:36,668 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:33:36,669 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:33:37,547 - ecmwf.datastores.legacy_client - INFO - [2024-09-26T00:00:00] Watch our [Forum](https://forum.ecmwf.int/) for Announcements, news and other discussed topics.
+2025-08-19 11:33:37,547 - discharge_prediction.era5_utils - INFO - CDS API client initialized successfully
+2025-08-19 11:33:37,572 - django.db.backends - DEBUG - (0.000) SELECT "discharge_prediction_dischargestation"."id", "discharge_prediction_dischargestation"."name", "discharge_prediction_dischargestation"."station_id", "discharge_prediction_dischargestation"."location"::bytea, "discharge_prediction_dischargestation"."latitude", "discharge_prediction_dischargestation"."longitude", "discharge_prediction_dischargestation"."download_area_north", "discharge_prediction_dischargestation"."download_area_west", "discharge_prediction_dischargestation"."download_area_south", "discharge_prediction_dischargestation"."download_area_east", "discharge_prediction_dischargestation"."use_auto_area", "discharge_prediction_dischargestation"."elevation", "discharge_prediction_dischargestation"."catchment_area", "discharge_prediction_dischargestation"."river_name", "discharge_prediction_dischargestation"."country", "discharge_prediction_dischargestation"."operator", "discharge_prediction_dischargestation"."model_file_path", "discharge_prediction_dischargestation"."scaler_file_path", "discharge_prediction_dischargestation"."model_description", "discharge_prediction_dischargestation"."model_performance_score", "discharge_prediction_dischargestation"."is_active", "discharge_prediction_dischargestation"."is_model_ready", "discharge_prediction_dischargestation"."last_forecast_date", "discharge_prediction_dischargestation"."created_at", "discharge_prediction_dischargestation"."updated_at" FROM "discharge_prediction_dischargestation" WHERE UPPER("discharge_prediction_dischargestation"."name"::text) LIKE UPPER('%Lower likhu%') LIMIT 21; args=('%Lower likhu%',); alias=default
+2025-08-19 11:33:37,580 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-20 to 2025-04-26
+2025-08-19 11:33:37,580 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-08-19 11:33:37,580 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Lower likhu (27.405139, 86.240972)
+2025-08-19 11:33:37,582 - django.db.backends - DEBUG - (0.000) SELECT 1 AS "a" FROM "discharge_prediction_era5data" WHERE ("discharge_prediction_era5data"."date" = '2025-04-20'::date AND "discharge_prediction_era5data"."station_id" = '39624cf8-4255-4cfc-b9ce-ecfd0f72cc80'::uuid) LIMIT 1; args=(1, datetime.date(2025, 4, 20), UUID('39624cf8-4255-4cfc-b9ce-ecfd0f72cc80')); alias=default
+2025-08-19 11:33:37,582 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu
+2025-08-19 11:33:37,582 - discharge_prediction.era5_utils - INFO - Area type: Custom
+2025-08-19 11:33:37,582 - discharge_prediction.era5_utils - INFO - Bounding box: North=29.0584, West=85.0717, South=25.7984, East=87.4317
+2025-08-19 11:33:37,582 - discharge_prediction.era5_utils - INFO - Area size: 3.26° lat × 2.36° lon
+2025-08-19 11:33:38,185 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 60s...
+2025-08-19 11:34:39,908 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 60s...
+2025-08-19 11:35:41,165 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for area [29.0584, 85.0717, 25.7984, 87.4317]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:35:41,165 - discharge_prediction.era5_utils - ERROR - Error downloading data for area [29.0584, 85.0717, 25.7984, 87.4317]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:35:41,165 - discharge_prediction.era5_utils - ERROR - Error downloading data for station Lower likhu: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:35:41,884 - discharge_prediction.era5_utils - WARNING - Download attempt 1 failed, retrying in 60s...
+2025-08-19 11:36:43,154 - discharge_prediction.era5_utils - WARNING - Download attempt 2 failed, retrying in 60s...
+2025-08-19 11:37:44,481 - discharge_prediction.era5_utils - ERROR - Error downloading surface data: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:37:44,487 - discharge_prediction.era5_utils - ERROR - Error downloading ERA5 data for coordinates (27.405139, 86.240972): 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:37:44,487 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-20: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:37:44,487 - django.db.backends - DEBUG - (0.000) SELECT 1 AS "a" FROM "discharge_prediction_era5data" WHERE ("discharge_prediction_era5data"."date" = '2025-04-21'::date AND "discharge_prediction_era5data"."station_id" = '39624cf8-4255-4cfc-b9ce-ecfd0f72cc80'::uuid) LIMIT 1; args=(1, datetime.date(2025, 4, 21), UUID('39624cf8-4255-4cfc-b9ce-ecfd0f72cc80')); alias=default
+2025-08-19 11:37:44,487 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu
+2025-08-19 11:37:44,494 - discharge_prediction.era5_utils - INFO - Area type: Custom
+2025-08-19 11:37:44,494 - discharge_prediction.era5_utils - INFO - Bounding box: North=29.0584, West=85.0717, South=25.7984, East=87.4317
+2025-08-19 11:37:44,494 - discharge_prediction.era5_utils - INFO - Area size: 3.26° lat × 2.36° lon
+2025-08-19 11:37:45,138 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 60s...
+2025-08-19 11:38:46,359 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 60s...
+2025-08-19 11:39:47,717 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for area [29.0584, 85.0717, 25.7984, 87.4317]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:39:47,717 - discharge_prediction.era5_utils - ERROR - Error downloading data for area [29.0584, 85.0717, 25.7984, 87.4317]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:39:47,717 - discharge_prediction.era5_utils - ERROR - Error downloading data for station Lower likhu: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:39:48,368 - discharge_prediction.era5_utils - WARNING - Download attempt 1 failed, retrying in 60s...
+2025-08-19 11:40:49,540 - discharge_prediction.era5_utils - WARNING - Download attempt 2 failed, retrying in 60s...
+2025-08-19 11:41:50,779 - discharge_prediction.era5_utils - ERROR - Error downloading surface data: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:41:50,789 - discharge_prediction.era5_utils - ERROR - Error downloading ERA5 data for coordinates (27.405139, 86.240972): 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:41:50,789 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-21: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:41:50,791 - django.db.backends - DEBUG - (0.000) SELECT 1 AS "a" FROM "discharge_prediction_era5data" WHERE ("discharge_prediction_era5data"."date" = '2025-04-22'::date AND "discharge_prediction_era5data"."station_id" = '39624cf8-4255-4cfc-b9ce-ecfd0f72cc80'::uuid) LIMIT 1; args=(1, datetime.date(2025, 4, 22), UUID('39624cf8-4255-4cfc-b9ce-ecfd0f72cc80')); alias=default
+2025-08-19 11:41:50,795 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu
+2025-08-19 11:41:50,795 - discharge_prediction.era5_utils - INFO - Area type: Custom
+2025-08-19 11:41:50,795 - discharge_prediction.era5_utils - INFO - Bounding box: North=29.0584, West=85.0717, South=25.7984, East=87.4317
+2025-08-19 11:41:50,795 - discharge_prediction.era5_utils - INFO - Area size: 3.26° lat × 2.36° lon
+2025-08-19 11:41:51,401 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 60s...
+2025-08-19 11:42:53,051 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 60s...
+2025-08-19 11:43:54,356 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for area [29.0584, 85.0717, 25.7984, 87.4317]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:43:54,356 - discharge_prediction.era5_utils - ERROR - Error downloading data for area [29.0584, 85.0717, 25.7984, 87.4317]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:43:54,356 - discharge_prediction.era5_utils - ERROR - Error downloading data for station Lower likhu: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:43:55,439 - discharge_prediction.era5_utils - WARNING - Download attempt 1 failed, retrying in 60s...
+2025-08-19 11:44:56,683 - discharge_prediction.era5_utils - WARNING - Download attempt 2 failed, retrying in 60s...
+2025-08-19 11:46:18,833 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-08-19 11:46:18,833 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:46:18,833 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:46:19,734 - ecmwf.datastores.legacy_client - INFO - [2024-09-26T00:00:00] Watch our [Forum](https://forum.ecmwf.int/) for Announcements, news and other discussed topics.
+2025-08-19 11:46:19,734 - discharge_prediction.era5_utils - INFO - CDS API client initialized successfully
+2025-08-19 11:46:19,769 - django.db.backends - DEBUG - (0.000) SELECT "discharge_prediction_dischargestation"."id", "discharge_prediction_dischargestation"."name", "discharge_prediction_dischargestation"."station_id", "discharge_prediction_dischargestation"."location"::bytea, "discharge_prediction_dischargestation"."latitude", "discharge_prediction_dischargestation"."longitude", "discharge_prediction_dischargestation"."download_area_north", "discharge_prediction_dischargestation"."download_area_west", "discharge_prediction_dischargestation"."download_area_south", "discharge_prediction_dischargestation"."download_area_east", "discharge_prediction_dischargestation"."use_auto_area", "discharge_prediction_dischargestation"."elevation", "discharge_prediction_dischargestation"."catchment_area", "discharge_prediction_dischargestation"."river_name", "discharge_prediction_dischargestation"."country", "discharge_prediction_dischargestation"."operator", "discharge_prediction_dischargestation"."model_file_path", "discharge_prediction_dischargestation"."scaler_file_path", "discharge_prediction_dischargestation"."model_description", "discharge_prediction_dischargestation"."model_performance_score", "discharge_prediction_dischargestation"."is_active", "discharge_prediction_dischargestation"."is_model_ready", "discharge_prediction_dischargestation"."last_forecast_date", "discharge_prediction_dischargestation"."created_at", "discharge_prediction_dischargestation"."updated_at" FROM "discharge_prediction_dischargestation" WHERE UPPER("discharge_prediction_dischargestation"."name"::text) LIKE UPPER('%Lower likhu%') LIMIT 21; args=('%Lower likhu%',); alias=default
+2025-08-19 11:46:19,771 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-20 to 2025-04-26
+2025-08-19 11:46:19,771 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-08-19 11:49:29,060 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-08-19 11:49:29,061 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:49:29,061 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 11:49:30,118 - ecmwf.datastores.legacy_client - INFO - [2024-09-26T00:00:00] Watch our [Forum](https://forum.ecmwf.int/) for Announcements, news and other discussed topics.
+2025-08-19 11:49:30,118 - discharge_prediction.era5_utils - INFO - CDS API client initialized successfully
+2025-08-19 11:49:30,155 - django.db.backends - DEBUG - (0.000) SELECT "discharge_prediction_dischargestation"."id", "discharge_prediction_dischargestation"."name", "discharge_prediction_dischargestation"."station_id", "discharge_prediction_dischargestation"."location"::bytea, "discharge_prediction_dischargestation"."latitude", "discharge_prediction_dischargestation"."longitude", "discharge_prediction_dischargestation"."download_area_north", "discharge_prediction_dischargestation"."download_area_west", "discharge_prediction_dischargestation"."download_area_south", "discharge_prediction_dischargestation"."download_area_east", "discharge_prediction_dischargestation"."use_auto_area", "discharge_prediction_dischargestation"."elevation", "discharge_prediction_dischargestation"."catchment_area", "discharge_prediction_dischargestation"."river_name", "discharge_prediction_dischargestation"."country", "discharge_prediction_dischargestation"."operator", "discharge_prediction_dischargestation"."model_file_path", "discharge_prediction_dischargestation"."scaler_file_path", "discharge_prediction_dischargestation"."model_description", "discharge_prediction_dischargestation"."model_performance_score", "discharge_prediction_dischargestation"."is_active", "discharge_prediction_dischargestation"."is_model_ready", "discharge_prediction_dischargestation"."last_forecast_date", "discharge_prediction_dischargestation"."created_at", "discharge_prediction_dischargestation"."updated_at" FROM "discharge_prediction_dischargestation" WHERE UPPER("discharge_prediction_dischargestation"."name"::text) LIKE UPPER('%Lower likhu%') LIMIT 21; args=('%Lower likhu%',); alias=default
+2025-08-19 11:49:30,155 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-20 to 2025-04-26
+2025-08-19 11:49:30,155 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-08-19 11:49:30,155 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Lower likhu (27.405139, 86.240972)
+2025-08-19 11:49:30,165 - django.db.backends - DEBUG - (0.000) SELECT 1 AS "a" FROM "discharge_prediction_era5data" WHERE ("discharge_prediction_era5data"."date" = '2025-04-20'::date AND "discharge_prediction_era5data"."station_id" = '39624cf8-4255-4cfc-b9ce-ecfd0f72cc80'::uuid) LIMIT 1; args=(1, datetime.date(2025, 4, 20), UUID('39624cf8-4255-4cfc-b9ce-ecfd0f72cc80')); alias=default
+2025-08-19 11:49:30,165 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu
+2025-08-19 11:49:30,165 - discharge_prediction.era5_utils - INFO - Area type: Custom
+2025-08-19 11:49:30,165 - discharge_prediction.era5_utils - INFO - Bounding box: North=27.9051, West=85.7410, South=26.9051, East=86.7410
+2025-08-19 11:49:30,165 - discharge_prediction.era5_utils - INFO - Area size: 1.00° lat × 1.00° lon
+2025-08-19 11:49:30,797 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 60s...
+2025-08-19 11:50:31,986 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 60s...
+2025-08-19 11:51:33,285 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for area [27.905139, 85.740972, 26.905139, 86.740972]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:51:33,287 - discharge_prediction.era5_utils - ERROR - Error downloading data for area [27.905139, 85.740972, 26.905139, 86.740972]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:51:33,289 - discharge_prediction.era5_utils - ERROR - Error downloading data for station Lower likhu: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:51:33,902 - discharge_prediction.era5_utils - WARNING - Download attempt 1 failed, retrying in 60s...
+2025-08-19 11:52:35,052 - discharge_prediction.era5_utils - WARNING - Download attempt 2 failed, retrying in 60s...
+2025-08-19 11:53:36,199 - discharge_prediction.era5_utils - ERROR - Error downloading surface data: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:53:36,199 - discharge_prediction.era5_utils - ERROR - Error downloading ERA5 data for coordinates (27.405139, 86.240972): 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:53:36,199 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-20: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 11:53:36,215 - django.db.backends - DEBUG - (0.000) SELECT 1 AS "a" FROM "discharge_prediction_era5data" WHERE ("discharge_prediction_era5data"."date" = '2025-04-21'::date AND "discharge_prediction_era5data"."station_id" = '39624cf8-4255-4cfc-b9ce-ecfd0f72cc80'::uuid) LIMIT 1; args=(1, datetime.date(2025, 4, 21), UUID('39624cf8-4255-4cfc-b9ce-ecfd0f72cc80')); alias=default
+2025-08-19 11:53:36,215 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu
+2025-08-19 11:53:36,215 - discharge_prediction.era5_utils - INFO - Area type: Custom
+2025-08-19 11:53:36,215 - discharge_prediction.era5_utils - INFO - Bounding box: North=27.9051, West=85.7410, South=26.9051, East=86.7410
+2025-08-19 11:53:36,215 - discharge_prediction.era5_utils - INFO - Area size: 1.00° lat × 1.00° lon
+2025-08-19 11:53:36,857 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 60s...
+2025-08-19 11:54:38,534 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 60s...
+2025-08-19 17:52:45,280 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-08-19 17:52:45,280 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 17:52:45,280 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 17:52:46,433 - ecmwf.datastores.legacy_client - INFO - [2024-09-26T00:00:00] Watch our [Forum](https://forum.ecmwf.int/) for Announcements, news and other discussed topics.
+2025-08-19 17:52:46,438 - discharge_prediction.era5_utils - INFO - CDS API client initialized successfully
+2025-08-19 17:52:46,467 - django.db.backends - DEBUG - (0.000) SELECT "discharge_prediction_dischargestation"."id", "discharge_prediction_dischargestation"."name", "discharge_prediction_dischargestation"."station_id", "discharge_prediction_dischargestation"."location"::bytea, "discharge_prediction_dischargestation"."latitude", "discharge_prediction_dischargestation"."longitude", "discharge_prediction_dischargestation"."download_area_north", "discharge_prediction_dischargestation"."download_area_west", "discharge_prediction_dischargestation"."download_area_south", "discharge_prediction_dischargestation"."download_area_east", "discharge_prediction_dischargestation"."use_auto_area", "discharge_prediction_dischargestation"."elevation", "discharge_prediction_dischargestation"."catchment_area", "discharge_prediction_dischargestation"."river_name", "discharge_prediction_dischargestation"."country", "discharge_prediction_dischargestation"."operator", "discharge_prediction_dischargestation"."model_file_path", "discharge_prediction_dischargestation"."scaler_file_path", "discharge_prediction_dischargestation"."model_description", "discharge_prediction_dischargestation"."model_performance_score", "discharge_prediction_dischargestation"."is_active", "discharge_prediction_dischargestation"."is_model_ready", "discharge_prediction_dischargestation"."last_forecast_date", "discharge_prediction_dischargestation"."created_at", "discharge_prediction_dischargestation"."updated_at" FROM "discharge_prediction_dischargestation" WHERE UPPER("discharge_prediction_dischargestation"."name"::text) LIKE UPPER('%Lower likhu%') LIMIT 21; args=('%Lower likhu%',); alias=default
+2025-08-19 17:52:46,477 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-20 to 2025-05-12
+2025-08-19 17:52:46,477 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-08-19 17:52:46,477 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Lower likhu (27.405139, 86.240972)
+2025-08-19 17:52:46,479 - django.db.backends - DEBUG - (0.000) SELECT 1 AS "a" FROM "discharge_prediction_era5data" WHERE ("discharge_prediction_era5data"."date" = '2025-04-20'::date AND "discharge_prediction_era5data"."station_id" = '39624cf8-4255-4cfc-b9ce-ecfd0f72cc80'::uuid) LIMIT 1; args=(1, datetime.date(2025, 4, 20), UUID('39624cf8-4255-4cfc-b9ce-ecfd0f72cc80')); alias=default
+2025-08-19 17:52:46,479 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu
+2025-08-19 17:52:46,480 - discharge_prediction.era5_utils - INFO - Area type: Custom
+2025-08-19 17:52:46,480 - discharge_prediction.era5_utils - INFO - Bounding box: North=27.9051, West=85.7410, South=26.9051, East=86.7410
+2025-08-19 17:52:46,480 - discharge_prediction.era5_utils - INFO - Area size: 1.00° lat × 1.00° lon
+2025-08-19 17:52:47,099 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 60s...
+2025-08-19 17:53:48,354 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 60s...
+2025-08-19 17:54:49,699 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for area [27.905139, 85.740972, 26.905139, 86.740972]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 17:54:49,700 - discharge_prediction.era5_utils - ERROR - Error downloading data for area [27.905139, 85.740972, 26.905139, 86.740972]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 17:54:49,701 - discharge_prediction.era5_utils - ERROR - Error downloading data for station Lower likhu: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 17:54:50,441 - discharge_prediction.era5_utils - WARNING - Download attempt 1 failed, retrying in 60s...
+2025-08-19 17:55:52,737 - discharge_prediction.era5_utils - WARNING - Download attempt 2 failed, retrying in 60s...
+2025-08-19 17:56:54,074 - discharge_prediction.era5_utils - ERROR - Error downloading surface data: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 17:56:54,074 - discharge_prediction.era5_utils - ERROR - Error downloading ERA5 data for coordinates (27.405139, 86.240972): 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 17:56:54,074 - discharge_prediction.management.commands.download_era5_data - ERROR - Error downloading data for Lower likhu on 2025-04-20: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 17:56:54,077 - django.db.backends - DEBUG - (0.000) SELECT 1 AS "a" FROM "discharge_prediction_era5data" WHERE ("discharge_prediction_era5data"."date" = '2025-04-21'::date AND "discharge_prediction_era5data"."station_id" = '39624cf8-4255-4cfc-b9ce-ecfd0f72cc80'::uuid) LIMIT 1; args=(1, datetime.date(2025, 4, 21), UUID('39624cf8-4255-4cfc-b9ce-ecfd0f72cc80')); alias=default
+2025-08-19 17:56:54,077 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu
+2025-08-19 17:56:54,077 - discharge_prediction.era5_utils - INFO - Area type: Custom
+2025-08-19 17:56:54,077 - discharge_prediction.era5_utils - INFO - Bounding box: North=27.9051, West=85.7410, South=26.9051, East=86.7410
+2025-08-19 17:56:54,077 - discharge_prediction.era5_utils - INFO - Area size: 1.00° lat × 1.00° lon
+2025-08-19 17:56:54,738 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 60s...
+2025-08-19 17:58:39,937 - discharge_prediction.management.commands.download_era5_data - INFO - Starting ERA5 data download pipeline
+2025-08-19 17:58:39,937 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 17:58:39,937 - discharge_prediction.era5_utils - INFO - ERA5 configuration loaded: raw_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\raw, processed_dir=C:\Users\antar\OneDrive\Desktop\DjangoHydro\Hydro_WebPortal\data\era5\processed
+2025-08-19 17:58:41,098 - ecmwf.datastores.legacy_client - INFO - [2024-09-26T00:00:00] Watch our [Forum](https://forum.ecmwf.int/) for Announcements, news and other discussed topics.
+2025-08-19 17:58:41,099 - discharge_prediction.era5_utils - INFO - CDS API client initialized successfully
+2025-08-19 17:58:41,100 - django.db.backends - DEBUG - (0.000) SELECT "discharge_prediction_dischargestation"."id", "discharge_prediction_dischargestation"."name", "discharge_prediction_dischargestation"."station_id", "discharge_prediction_dischargestation"."location"::bytea, "discharge_prediction_dischargestation"."latitude", "discharge_prediction_dischargestation"."longitude", "discharge_prediction_dischargestation"."download_area_north", "discharge_prediction_dischargestation"."download_area_west", "discharge_prediction_dischargestation"."download_area_south", "discharge_prediction_dischargestation"."download_area_east", "discharge_prediction_dischargestation"."use_auto_area", "discharge_prediction_dischargestation"."elevation", "discharge_prediction_dischargestation"."catchment_area", "discharge_prediction_dischargestation"."river_name", "discharge_prediction_dischargestation"."country", "discharge_prediction_dischargestation"."operator", "discharge_prediction_dischargestation"."model_file_path", "discharge_prediction_dischargestation"."scaler_file_path", "discharge_prediction_dischargestation"."model_description", "discharge_prediction_dischargestation"."model_performance_score", "discharge_prediction_dischargestation"."is_active", "discharge_prediction_dischargestation"."is_model_ready", "discharge_prediction_dischargestation"."last_forecast_date", "discharge_prediction_dischargestation"."created_at", "discharge_prediction_dischargestation"."updated_at" FROM "discharge_prediction_dischargestation" WHERE UPPER("discharge_prediction_dischargestation"."name"::text) LIKE UPPER('%Lower likhu%') LIMIT 21; args=('%Lower likhu%',); alias=default
+2025-08-19 17:58:41,101 - discharge_prediction.management.commands.download_era5_data - INFO - Processing 1 stations from 2025-04-20 to 2025-04-22
+2025-08-19 17:58:41,101 - discharge_prediction.management.commands.download_era5_data - INFO - Variables: ['2m_temperature', 'total_precipitation', '10m_u_component_of_wind', '10m_v_component_of_wind', 'specific_humidity']
+2025-08-19 17:58:41,101 - discharge_prediction.management.commands.download_era5_data - INFO - Processing station: Lower likhu (27.405139, 86.240972)
+2025-08-19 17:58:41,102 - django.db.backends - DEBUG - (0.000) SELECT 1 AS "a" FROM "discharge_prediction_era5data" WHERE ("discharge_prediction_era5data"."date" = '2025-04-20'::date AND "discharge_prediction_era5data"."station_id" = '39624cf8-4255-4cfc-b9ce-ecfd0f72cc80'::uuid) LIMIT 1; args=(1, datetime.date(2025, 4, 20), UUID('39624cf8-4255-4cfc-b9ce-ecfd0f72cc80')); alias=default
+2025-08-19 17:58:41,103 - discharge_prediction.era5_utils - INFO - Downloading ERA5 data for Lower likhu
+2025-08-19 17:58:41,103 - discharge_prediction.era5_utils - INFO - Area type: Custom
+2025-08-19 17:58:41,103 - discharge_prediction.era5_utils - INFO - Bounding box: North=27.9051, West=85.7410, South=26.9051, East=86.7410
+2025-08-19 17:58:41,103 - discharge_prediction.era5_utils - INFO - Area size: 1.00° lat × 1.00° lon
+2025-08-19 17:58:41,725 - discharge_prediction.era5_utils - WARNING - Surface download attempt 1 failed, retrying in 60s...
+2025-08-19 17:59:42,959 - discharge_prediction.era5_utils - WARNING - Surface download attempt 2 failed, retrying in 60s...
+2025-08-19 18:00:44,149 - discharge_prediction.era5_utils - ERROR - Error downloading surface data for area [27.905139, 85.740972, 26.905139, 86.740972]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 18:00:44,150 - discharge_prediction.era5_utils - ERROR - Error downloading data for area [27.905139, 85.740972, 26.905139, 86.740972]: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 18:00:44,151 - discharge_prediction.era5_utils - ERROR - Error downloading data for station Lower likhu: 403 Client Error: Forbidden for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land/execution
+cost limits exceeded
+Your request is too large, please reduce your selection.
+2025-08-19 18:00:44,798 - discharge_prediction.era5_utils - WARNING - Download attempt 1 failed, retrying in 60s...
+2025-08-19 18:01:46,020 - discharge_prediction.era5_utils - WARNING - Download attempt 2 failed, retrying in 60s...
