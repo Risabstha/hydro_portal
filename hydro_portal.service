@@ -1,0 +1,25 @@
+[Unit]
+Description=Hydro Portal Gunicorn Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu   
+Group=ubuntu
+WorkingDirectory=/var/www/hydro
+Environment="PATH=/var/www/hydro/.venv/bin"
+Environment="DJANGO_SETTINGS_MODULE=Hydro_WebPortal.settings_production"
+ExecStart=/var/www/hydro/.venv/bin/gunicorn \
+    --workers 4 \
+    --worker-class sync \
+    --bind unix:/var/www/hydro/gunicorn.sock \
+    --timeout 300 \
+    Hydro_WebPortal.wsgi
+Restart=always
+RestartSec=10
+KillSignal=SIGQUIT
+TimeoutStopSec=30
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

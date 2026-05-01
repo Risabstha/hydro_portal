@@ -1,0 +1,9 @@
+
+.env.production
+.env.production_prod
+.env.systemd
+
+.venv
+1.changed_files
+venv
+Hydro_WebPortal/data/*
